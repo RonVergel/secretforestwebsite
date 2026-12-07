@@ -11,7 +11,7 @@
             --forest-green: #286044;
             --forest-deep: #1c382b;
             --forest-ivory: #f7f6f1;
-            --forest-sage: #e8eee8;
+            --forest-sage: #e9ecd8;
             --forest-amber: #d7a45a;
             --forest-border: #dce4dc;
             --forest-muted: #68756b;
@@ -24,57 +24,33 @@
 
         body {
             min-width: 320px;
-            padding-top: 72px;
             color: var(--forest-deep);
             background: #fff;
         }
 
         .site-navbar {
-            min-height: 72px;
-            background: rgba(28, 56, 43, 0.97);
-            box-shadow: 0 2px 16px rgba(20, 42, 32, 0.12);
+            min-height: 110px;
+            padding: 0.25rem 0;
+            background: var(--forest-sage);
+            box-shadow: 0 2px 16px rgba(20, 42, 32, 0.1);
         }
 
         .site-brand {
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
             text-decoration: none;
         }
 
-        .brand-tree {
-            position: relative;
+        .site-logo {
             display: block;
-            width: 1.8rem;
-            height: 2rem;
-        }
-
-        .brand-tree::before {
-            position: absolute;
-            top: 0;
-            left: 0.1rem;
-            width: 1.6rem;
-            height: 1.55rem;
-            border-radius: 50% 50% 42% 42%;
-            background: var(--forest-amber);
-            clip-path: polygon(50% 0, 100% 48%, 77% 48%, 100% 77%, 64% 77%, 64% 100%, 36% 100%, 36% 77%, 0 77%, 23% 48%, 0 48%);
-            content: "";
-        }
-
-        .brand-tree::after {
-            position: absolute;
-            right: 0.72rem;
-            bottom: 0;
-            width: 0.35rem;
-            height: 0.65rem;
-            background: #c28a43;
-            content: "";
+            width: 9rem;
+            height: auto;
         }
 
         .wire-line {
             display: block;
             height: 0.55rem;
-            border-radius: 2px;
+            border-radius: 0;
             background: rgba(40, 96, 68, 0.2);
         }
 
@@ -82,48 +58,40 @@
             height: 0.35rem;
         }
 
-        .wire-line-large {
-            height: 1.55rem;
+        .wire-line-medium {
+            height: 0.85rem;
         }
 
-        .wire-line-xl {
-            height: clamp(2rem, 4vw, 3.2rem);
+        .wire-line-large {
+            height: 1.45rem;
+        }
+
+        .wire-line-title {
+            height: clamp(2.2rem, 5vw, 4.5rem);
         }
 
         .wire-light {
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.88);
         }
 
         .wire-light-muted {
-            background: rgba(255, 255, 255, 0.38);
+            background: rgba(255, 255, 255, 0.48);
         }
 
         .wire-green {
-            background: rgba(40, 96, 68, 0.35);
+            background: rgba(40, 96, 68, 0.38);
         }
 
         .wire-muted {
             background: rgba(104, 117, 107, 0.22);
         }
 
-        .wire-amber {
-            background: rgba(215, 164, 90, 0.72);
-        }
-
-        .eyebrow-placeholder {
-            width: 5.5rem;
-            height: 0.35rem;
-            margin-bottom: 1rem;
-            border-radius: 2px;
-            background: var(--forest-amber);
-        }
-
         .nav-placeholder {
             width: 3.25rem;
             height: 0.38rem;
             margin: 0.55rem 0.4rem;
-            border-radius: 2px;
-            background: rgba(255, 255, 255, 0.72);
+            border-radius: 0;
+            background: rgba(40, 96, 68, 0.58);
         }
 
         .nav-cta-placeholder {
@@ -131,80 +99,62 @@
             width: 7rem;
             height: 2.25rem;
             border-radius: 0.25rem;
-            background: var(--forest-amber);
+            background: var(--forest-deep);
         }
 
         .hero {
+            position: relative;
             display: flex;
-            min-height: calc(100vh - 72px);
+            min-height: 100vh;
+            min-height: 100svh;
             align-items: center;
             overflow: hidden;
-            padding: 5rem 0;
+            padding: 8rem 0 5rem;
             color: #fff;
-            background:
-                radial-gradient(ellipse at 82% 18%, rgba(114, 147, 112, 0.2), transparent 30%),
-                linear-gradient(130deg, #1c382b, #286044 68%, #365e45);
+            background: var(--forest-deep);
+        }
+
+        .hero-scene {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background-image: url("{{ asset('assets/images/secret-forest-hero.jpg') }}");
+            background-position: center 52%;
+            background-size: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(28, 56, 43, 0.78), rgba(28, 56, 43, 0.42) 48%, rgba(28, 56, 43, 0.12));
         }
 
         .hero-content {
-            max-width: 610px;
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
         }
 
         .hero-heading-placeholder {
             display: grid;
-            gap: 0.65rem;
-            max-width: 560px;
-            margin-bottom: 1.3rem;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
         }
 
         .hero-copy-placeholder {
             display: grid;
+            max-width: 540px;
             gap: 0.55rem;
-            max-width: 470px;
-            margin-bottom: 1.75rem;
+            margin-bottom: 2rem;
         }
 
         .action-placeholder {
             display: inline-block;
-            width: 9.5rem;
-            height: 3rem;
+            width: 10rem;
+            height: 3.25rem;
             border: 0;
             border-radius: 0.25rem;
-            background: var(--forest-amber);
-        }
-
-        .action-placeholder-outline {
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .hero-scene {
-            position: relative;
-            min-height: 390px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 0;
-            background:
-                radial-gradient(ellipse at 70% 22%, rgba(255, 255, 255, 0.62), transparent 30%),
-                linear-gradient(180deg, #dfe8df 0%, #a9c0ad 52%, #75977b 100%);
-        }
-
-        .hero-scene::before,
-        .hero-scene::after {
-            position: absolute;
-            right: -5%;
-            bottom: 0;
-            left: -5%;
-            height: 62%;
-            background: rgba(40, 96, 68, 0.38);
-            clip-path: polygon(0 75%, 22% 30%, 39% 63%, 59% 10%, 80% 60%, 100% 24%, 100% 100%, 0 100%);
-            content: "";
-        }
-
-        .hero-scene::after {
-            height: 38%;
-            background: rgba(28, 56, 43, 0.55);
-            clip-path: polygon(0 54%, 23% 16%, 45% 65%, 65% 24%, 82% 52%, 100% 20%, 100% 100%, 0 100%);
+            background: var(--forest-deep);
         }
 
         .section-pad {
@@ -215,36 +165,88 @@
             background: var(--forest-ivory);
         }
 
-        .about-content-placeholder {
+        .about-image-placeholder,
+        .gallery-placeholder,
+        .map-placeholder {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+        }
+
+        .about-image-placeholder {
+            min-height: 370px;
+            background:
+                radial-gradient(ellipse at 72% 24%, rgba(255, 255, 255, 0.54), transparent 34%),
+                linear-gradient(145deg, #dfe8df, #a9c0ad 58%, #75977b);
+        }
+
+        .about-image-placeholder::before,
+        .gallery-placeholder::before {
+            position: absolute;
+            right: -5%;
+            bottom: 0;
+            left: -5%;
+            height: 62%;
+            background: rgba(40, 96, 68, 0.32);
+            clip-path: polygon(0 74%, 22% 30%, 39% 63%, 59% 10%, 80% 60%, 100% 24%, 100% 100%, 0 100%);
+            content: "";
+        }
+
+        .about-image-placeholder::after,
+        .gallery-placeholder::after {
+            position: absolute;
+            right: -5%;
+            bottom: 0;
+            left: -5%;
+            height: 38%;
+            background: rgba(28, 56, 43, 0.48);
+            clip-path: polygon(0 54%, 23% 16%, 45% 65%, 65% 24%, 82% 52%, 100% 20%, 100% 100%, 0 100%);
+            content: "";
+        }
+
+        .about-copy-placeholder {
             display: grid;
             gap: 0.8rem;
-            margin-bottom: 1.6rem;
+            margin: 1.5rem 0;
         }
 
         .about-highlight {
             height: 100%;
-            padding: 2rem;
+            padding: 1.75rem;
             border: 1px solid var(--forest-border);
-            border-radius: 0.75rem;
+            border-radius: 0;
             background: #fff;
-            box-shadow: 0 14px 36px rgba(28, 56, 43, 0.07);
         }
 
-        .about-stat {
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
             padding: 1rem 0;
             border-bottom: 1px solid var(--forest-border);
         }
 
-        .about-stat:last-child {
+        .highlight-item:last-child {
             border-bottom: 0;
         }
 
-        .stat-lines {
-            display: grid;
-            gap: 0.5rem;
+        .highlight-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            flex: 0 0 auto;
+            border: 1px solid rgba(40, 96, 68, 0.18);
+            border-radius: 0;
+            background: rgba(40, 96, 68, 0.1);
         }
 
-        .amenities-section {
+        .highlight-lines {
+            display: grid;
+            flex: 1;
+            gap: 0.55rem;
+            padding-top: 0.2rem;
+        }
+
+        .experience-section {
             background: #fff;
         }
 
@@ -261,35 +263,21 @@
             margin: 0 auto;
         }
 
-        .amenity-card {
+        .experience-item {
             height: 100%;
-            min-height: 168px;
-            padding: 1.4rem;
+            padding: 1.5rem;
             border: 1px solid var(--forest-border);
-            border-radius: 0.6rem;
+            border-radius: 0;
             background: var(--forest-ivory);
         }
 
-        .amenity-marker {
-            width: 2.35rem;
-            height: 2.35rem;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(40, 96, 68, 0.2);
-            border-radius: 50%;
-            background: rgba(40, 96, 68, 0.1);
+        .experience-item .highlight-icon {
+            margin-bottom: 1.25rem;
         }
 
-        .amenity-card-lines {
+        .experience-lines {
             display: grid;
-            gap: 0.6rem;
-        }
-
-        @media (min-width: 992px) {
-            .amenities-container {
-                max-width: none;
-                padding-right: 2.5rem;
-                padding-left: 2.5rem;
-            }
+            gap: 0.65rem;
         }
 
         .stays-section {
@@ -298,148 +286,90 @@
 
         .stay-card {
             display: flex;
+            min-height: 250px;
             height: 100%;
-            min-height: 320px;
             flex-direction: column;
-            padding: 1.5rem;
+            padding: 1.4rem;
             border: 1px solid var(--forest-border);
-            border-radius: 0.65rem;
+            border-radius: 0;
             background: #fff;
-            box-shadow: 0 12px 30px rgba(28, 56, 43, 0.06);
         }
 
         .stay-card-lines {
             display: grid;
-            gap: 0.85rem;
+            gap: 0.75rem;
+        }
+
+        .stay-price-placeholder {
+            width: 60%;
+            height: 1.1rem;
+            margin-top: 0.45rem;
+            background: rgba(40, 96, 68, 0.42);
         }
 
         .stay-card .action-placeholder {
             width: 100%;
-            height: 2.75rem;
+            height: 2.5rem;
             margin-top: auto;
         }
 
-        .stay-tag-placeholder {
-            width: 6rem;
-            height: 0.45rem;
-            margin-bottom: 0.15rem;
-            border-radius: 2px;
-            background: rgba(104, 117, 107, 0.22);
-        }
-
-        .price-placeholder {
-            width: 62%;
-            height: 1.15rem;
-            background: rgba(40, 96, 68, 0.45);
-        }
-
-        .booking-notes {
+        .booking-panel {
             border: 1px solid var(--forest-border);
-            border-radius: 0.75rem;
+            border-radius: 0;
             background: var(--forest-ivory);
         }
 
-        .booking-lines,
+        .booking-panel-lines,
         .booking-list-lines {
             display: grid;
-            gap: 0.75rem;
+            gap: 0.7rem;
         }
 
         .booking-list-lines {
-            margin-top: 1.25rem;
+            margin-top: 1rem;
         }
 
         .booking-list-item {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.65rem;
         }
 
         .booking-list-item::before {
             width: 0.35rem;
             height: 0.35rem;
             flex: 0 0 auto;
-            border-radius: 50%;
+            border-radius: 0;
             background: var(--forest-green);
             content: "";
         }
 
-        .time-card {
-            height: 100%;
-            min-height: 92px;
+        .booking-time {
+            min-height: 5.5rem;
             padding: 1rem;
-            border-radius: 0.45rem;
+            border-radius: 0;
             background: #fff;
         }
 
-        .time-card .wire-line + .wire-line {
-            margin-top: 0.8rem;
-        }
-
-        .booking-bottom {
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--forest-border);
+        .booking-time .wire-line + .wire-line {
+            margin-top: 0.75rem;
         }
 
         .gallery-section {
             background: var(--forest-ivory);
         }
 
-        .gallery-filters {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .gallery-filter-placeholder {
-            width: 4.5rem;
-            height: 1.9rem;
-            border: 1px solid var(--forest-border);
-            border-radius: 2rem;
-            background: #fff;
-        }
-
         .gallery-placeholder {
-            position: relative;
-            min-height: 220px;
-            overflow: hidden;
-            border: 1px dashed rgba(40, 96, 68, 0.38);
-            border-radius: 0;
+            min-height: 270px;
+            border: 1px solid var(--forest-border);
             background:
-                radial-gradient(ellipse at 72% 27%, rgba(255, 255, 255, 0.54), transparent 35%),
-                linear-gradient(145deg, #e1e9df, #cddbcf);
-        }
-
-        .gallery-placeholder::before,
-        .gallery-placeholder::after {
-            position: absolute;
-            right: -5%;
-            bottom: 0;
-            left: -5%;
-            height: 62%;
-            background: rgba(40, 96, 68, 0.2);
-            clip-path: polygon(0 74%, 22% 30%, 39% 63%, 59% 10%, 80% 60%, 100% 24%, 100% 100%, 0 100%);
-            content: "";
-        }
-
-        .gallery-placeholder::after {
-            height: 38%;
-            background: rgba(28, 56, 43, 0.28);
-            clip-path: polygon(0 54%, 23% 16%, 45% 65%, 65% 24%, 82% 52%, 100% 20%, 100% 100%, 0 100%);
-        }
-
-        .directions-section {
-            background: #fff;
+                radial-gradient(ellipse at 70% 22%, rgba(255, 255, 255, 0.54), transparent 35%),
+                linear-gradient(145deg, #e1e9df, #a9c0ad);
         }
 
         .map-placeholder {
-            position: relative;
-            min-height: 340px;
-            overflow: hidden;
+            min-height: 350px;
             border: 1px solid var(--forest-border);
-            border-radius: 0;
             background-color: #e9eee7;
             background-image:
                 linear-gradient(32deg, transparent 47%, rgba(255, 255, 255, 0.9) 48%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
@@ -455,7 +385,7 @@
             width: 3rem;
             height: 3rem;
             border: 5px solid rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
+            border-radius: 0;
             background: var(--forest-green);
             box-shadow: 0 6px 18px rgba(28, 56, 43, 0.25);
             transform: translate(-50%, -50%);
@@ -467,83 +397,55 @@
             left: 50%;
             width: 0.45rem;
             height: 0.45rem;
-            border-radius: 50%;
+            border-radius: 0;
             background: #fff;
             content: "";
             transform: translate(-50%, -50%);
         }
 
-        .direction-card {
-            height: 100%;
-            min-height: 160px;
-            padding: 1.5rem;
-            border: 1px solid var(--forest-border);
-            border-radius: 0.55rem;
-            background: var(--forest-ivory);
-        }
-
         .direction-lines {
             display: grid;
-            gap: 0.8rem;
-        }
-
-        .travel-note-placeholder {
-            height: 5rem;
-            padding: 1rem 1.2rem;
-            border-radius: 0.2rem;
-            background: var(--forest-ivory);
-        }
-
-        .travel-note-placeholder .wire-line + .wire-line {
-            margin-top: 0.8rem;
+            gap: 0.85rem;
         }
 
         .contact-section {
-            color: #fff;
-            background: var(--forest-deep);
+            color: var(--forest-deep);
+            background: var(--forest-ivory);
         }
 
         .contact-section .wire-line {
-            background: rgba(255, 255, 255, 0.25);
-        }
-
-        .contact-section .section-heading .eyebrow-placeholder {
-            background: var(--forest-amber);
-        }
-
-        .contact-card {
-            min-height: 120px;
-            padding: 1.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 0.55rem;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .contact-card .wire-line + .wire-line {
-            margin-top: 0.8rem;
+            background: rgba(40, 96, 68, 0.3);
         }
 
         .site-footer {
-            padding: 2rem 0 3rem;
-            background: #142a20;
+            padding: 2rem 0;
+            background: var(--forest-deep);
+        }
+
+        .site-footer .site-logo {
+            filter: brightness(0) invert(1);
         }
 
         .footer-lines {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
             justify-content: flex-end;
+            gap: 1rem;
         }
 
         .footer-lines .wire-line {
             width: 3.5rem;
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.55);
         }
 
         .footer-rule {
             height: 1px;
             margin: 1rem 0;
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .site-footer .wire-muted {
+            background: rgba(255, 255, 255, 0.4);
         }
 
         .mobile-booking-bar {
@@ -555,30 +457,39 @@
                 scroll-padding-top: 72px;
             }
 
-            body {
-                padding-bottom: 76px;
+            .hero {
+                min-height: 100vh;
+                min-height: 100svh;
+                padding: 7rem 0 4rem;
             }
 
-            .hero {
-                min-height: auto;
-                padding: 4rem 0 3rem;
+            .site-navbar {
+                min-height: 86px;
+            }
+
+            .site-logo {
+                width: 7rem;
+            }
+
+            .hero-overlay {
+                background: linear-gradient(90deg, rgba(28, 56, 43, 0.72), rgba(28, 56, 43, 0.36));
             }
 
             .hero-scene {
-                min-height: 250px;
-                margin-top: 0.5rem;
+                background-position: 45% center;
             }
 
             .section-pad {
                 padding: 4rem 0;
             }
 
-            .section-heading {
-                margin-bottom: 2rem;
+            .about-image-placeholder,
+            .map-placeholder {
+                min-height: 250px;
             }
 
-            .map-placeholder {
-                min-height: 240px;
+            .gallery-placeholder {
+                min-height: 220px;
             }
 
             .mobile-booking-bar {
@@ -616,21 +527,16 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark site-navbar fixed-top" aria-label="Main navigation">
+        <nav class="navbar navbar-expand-lg navbar-light site-navbar fixed-top" aria-label="Main navigation">
             <div class="container">
                 <a class="site-brand" href="#home" aria-label="Home">
-                    <span class="brand-tree" aria-hidden="true"></span>
-                    <span class="d-grid gap-2" aria-hidden="true">
-                        <span class="wire-line wire-light" style="width: 7rem;"></span>
-                        <span class="wire-line wire-light-muted wire-line-thin" style="width: 4.5rem;"></span>
-                    </span>
+                    <img class="site-logo" src="{{ asset('assets/images/secret-forest-logo.png') }}" alt="Secret Forest Campsite Resort">
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-controls="siteNavigation" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="siteNavigation">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-3 py-lg-0" aria-hidden="true">
-                        <li class="nav-item"><span class="nav-placeholder"></span></li>
                         <li class="nav-item"><span class="nav-placeholder"></span></li>
                         <li class="nav-item"><span class="nav-placeholder"></span></li>
                         <li class="nav-item"><span class="nav-placeholder"></span></li>
@@ -644,70 +550,59 @@
 
     <main>
         <section class="hero" id="home" aria-label="Hero">
+            <div class="hero-scene" role="img" aria-label="Secret Forest campsite beneath a misty mountain sky"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
             <div class="container">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-12 col-lg-6">
-                        <div class="hero-content">
-                            <div class="eyebrow-placeholder"></div>
-                            <div class="hero-heading-placeholder">
-                                <span class="wire-line wire-light wire-line-xl w-100"></span>
-                                <span class="wire-line wire-light wire-line-xl w-75"></span>
-                            </div>
-                            <div class="hero-copy-placeholder">
-                                <span class="wire-line wire-light-muted w-100"></span>
-                                <span class="wire-line wire-light-muted w-90"></span>
-                                <span class="wire-line wire-light-muted w-60"></span>
-                            </div>
-                            <div class="d-flex flex-wrap gap-3">
-                                <a class="action-placeholder" href="#stays" aria-label="Explore"></a>
-                                <a class="action-placeholder action-placeholder-outline" href="#directions" aria-label="Visit"></a>
-                            </div>
-                        </div>
+                <div class="hero-content" aria-hidden="true">
+                    <div class="hero-heading-placeholder">
+                        <span class="wire-line wire-light wire-line-title w-100"></span>
+                        <span class="wire-line wire-light wire-line-title w-90"></span>
                     </div>
-                    <div class="col-12 col-lg-6">
-                        <div class="hero-scene" role="img" aria-label="Decorative mountain scene placeholder"></div>
+                    <div class="hero-copy-placeholder">
+                        <span class="wire-line wire-light-muted w-100"></span>
+                        <span class="wire-line wire-light-muted w-75"></span>
                     </div>
+                    <a class="action-placeholder" href="#booking" aria-label="Booking action placeholder"></a>
                 </div>
             </div>
         </section>
 
-        <section class="about-section section-pad" id="about" aria-label="About">
+        <section class="about-section section-pad" id="about" aria-label="About the resort">
             <div class="container">
                 <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-12 col-lg-7">
-                        <div>
-                            <div class="eyebrow-placeholder"></div>
-                            <div class="about-content-placeholder">
-                                <span class="wire-line wire-green wire-line-large w-100"></span>
-                                <span class="wire-line wire-green wire-line-large w-75"></span>
+                    <div class="col-12 col-lg-6">
+                        <div class="about-image-placeholder" role="img" aria-label="Decorative resort image placeholder"></div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div aria-hidden="true">
+                            <div class="wire-line wire-green wire-line-large w-100"></div>
+                            <div class="wire-line wire-green wire-line-large w-75 mt-2"></div>
+                            <div class="about-copy-placeholder">
                                 <span class="wire-line wire-muted w-100"></span>
-                                <span class="wire-line wire-muted w-90"></span>
+                                <span class="wire-line wire-muted w-100"></span>
                                 <span class="wire-line wire-muted w-75"></span>
-                                <span class="wire-line wire-muted w-90"></span>
-                                <span class="wire-line wire-muted w-60"></span>
                             </div>
-                            <a class="action-placeholder" href="#amenities" aria-label="Explore"></a>
                         </div>
-                    </div>
-                    <div class="col-12 col-lg-5">
-                        <div class="about-highlight" aria-hidden="true">
-                            <div class="eyebrow-placeholder"></div>
-                            <div class="about-stat">
-                                <div class="stat-lines">
-                                    <span class="wire-line wire-green w-50"></span>
-                                    <span class="wire-line wire-muted wire-line-thin w-75"></span>
+                        <div class="about-highlight">
+                            <div class="highlight-item">
+                                <span class="highlight-icon" aria-hidden="true"></span>
+                                <div class="highlight-lines" aria-hidden="true">
+                                    <span class="wire-line wire-green w-75"></span>
+                                    <span class="wire-line wire-muted wire-line-thin w-100"></span>
                                 </div>
                             </div>
-                            <div class="about-stat">
-                                <div class="stat-lines">
-                                    <span class="wire-line wire-green w-50"></span>
-                                    <span class="wire-line wire-muted wire-line-thin w-75"></span>
+                            <div class="highlight-item">
+                                <span class="highlight-icon" aria-hidden="true"></span>
+                                <div class="highlight-lines" aria-hidden="true">
+                                    <span class="wire-line wire-green w-75"></span>
+                                    <span class="wire-line wire-muted wire-line-thin w-100"></span>
                                 </div>
                             </div>
-                            <div class="about-stat">
-                                <div class="stat-lines">
-                                    <span class="wire-line wire-green w-50"></span>
-                                    <span class="wire-line wire-muted wire-line-thin w-75"></span>
+                            <div class="highlight-item">
+                                <span class="highlight-icon" aria-hidden="true"></span>
+                                <div class="highlight-lines" aria-hidden="true">
+                                    <span class="wire-line wire-green w-75"></span>
+                                    <span class="wire-line wire-muted wire-line-thin w-100"></span>
                                 </div>
                             </div>
                         </div>
@@ -716,25 +611,23 @@
             </div>
         </section>
 
-        <section class="amenities-section section-pad" id="amenities" aria-label="Amenities">
-            <div class="container amenities-container">
+        <section class="experience-section section-pad" id="experiences" aria-label="Experiences and amenities">
+            <div class="container">
                 <div class="section-heading" aria-hidden="true">
-                    <div class="eyebrow-placeholder mx-auto"></div>
                     <div class="section-heading-lines">
                         <span class="wire-line wire-green wire-line-large w-75"></span>
                         <span class="wire-line wire-muted w-75"></span>
-                        <span class="wire-line wire-muted w-50"></span>
                     </div>
                 </div>
                 <div class="row g-3">
-                    @foreach (range(1, 11) as $amenity)
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <article class="amenity-card" aria-hidden="true">
-                                <div class="amenity-marker"></div>
-                                <div class="amenity-card-lines">
+                    @foreach (range(1, 3) as $experience)
+                        <div class="col-12 col-md-4">
+                            <article class="experience-item" aria-hidden="true">
+                                <span class="highlight-icon d-block"></span>
+                                <div class="experience-lines">
                                     <span class="wire-line wire-green w-75"></span>
                                     <span class="wire-line wire-muted w-100"></span>
-                                    <span class="wire-line wire-muted w-100"></span>
+                                    <span class="wire-line wire-muted w-75"></span>
                                 </div>
                             </article>
                         </div>
@@ -743,14 +636,12 @@
             </div>
         </section>
 
-        <section class="stays-section section-pad" id="stays" aria-label="Stays and booking">
+        <section class="stays-section section-pad" id="stays" aria-label="Accommodation and rates">
             <div class="container">
                 <div class="section-heading" aria-hidden="true">
-                    <div class="eyebrow-placeholder mx-auto"></div>
                     <div class="section-heading-lines">
                         <span class="wire-line wire-green wire-line-large w-75"></span>
                         <span class="wire-line wire-muted w-75"></span>
-                        <span class="wire-line wire-muted w-50"></span>
                     </div>
                 </div>
                 <div class="row g-3">
@@ -758,57 +649,39 @@
                         <div class="col-12 col-md-6 col-xl-4">
                             <article class="stay-card" aria-hidden="true">
                                 <div class="stay-card-lines">
-                                    <span class="stay-tag-placeholder"></span>
                                     <span class="wire-line wire-green w-75"></span>
                                     <span class="wire-line wire-muted w-100"></span>
                                     <span class="wire-line wire-muted w-75"></span>
-                                    <span class="wire-line price-placeholder"></span>
-                                    <span class="wire-line wire-muted wire-line-thin w-90"></span>
+                                    <span class="stay-price-placeholder"></span>
+                                    <span class="wire-line wire-muted wire-line-thin w-75"></span>
                                 </div>
-                                <span class="action-placeholder mt-auto" aria-hidden="true"></span>
+                                <span class="action-placeholder" aria-hidden="true"></span>
                             </article>
                         </div>
                     @endforeach
                 </div>
 
-                <div class="booking-notes mt-4 p-4 p-lg-5" id="booking" aria-label="Booking details">
-                    <div class="row g-4 align-items-start">
+                <div class="booking-panel mt-4 p-4 p-lg-5" id="booking" aria-label="Reservation information">
+                    <div class="row g-4 align-items-center">
                         <div class="col-12 col-lg-7" aria-hidden="true">
-                            <div class="eyebrow-placeholder"></div>
-                            <div class="booking-lines">
-                                <span class="wire-line wire-green w-75"></span>
-                                <span class="wire-line wire-muted w-100"></span>
+                            <div class="booking-panel-lines">
+                                <span class="wire-line wire-green wire-line-medium w-75"></span>
                                 <span class="wire-line wire-muted w-100"></span>
                                 <span class="wire-line wire-muted w-75"></span>
                             </div>
                             <div class="booking-list-lines">
                                 @foreach (range(1, 3) as $item)
-                                    <div class="booking-list-item"><span class="wire-line wire-muted w-90"></span></div>
+                                    <div class="booking-list-item"><span class="wire-line wire-muted w-75"></span></div>
                                 @endforeach
                             </div>
                         </div>
                         <div class="col-12 col-lg-5">
                             <div class="row g-3">
-                                <div class="col-6"><div class="time-card" aria-hidden="true"><span class="wire-line wire-muted wire-line-thin w-50"></span><span class="wire-line wire-green w-75"></span></div></div>
-                                <div class="col-6"><div class="time-card" aria-hidden="true"><span class="wire-line wire-muted wire-line-thin w-50"></span><span class="wire-line wire-green w-75"></span></div></div>
+                                <div class="col-6"><div class="booking-time" aria-hidden="true"><span class="wire-line wire-muted wire-line-thin w-50"></span><span class="wire-line wire-green w-75"></span></div></div>
+                                <div class="col-6"><div class="booking-time" aria-hidden="true"><span class="wire-line wire-muted wire-line-thin w-50"></span><span class="wire-line wire-green w-75"></span></div></div>
                                 <div class="col-12">
-                                    <a class="action-placeholder w-100" href="tel:+639109005555" aria-label="Call"></a>
-                                    <div class="wire-line wire-muted wire-line-thin mx-auto mt-3" style="width: 9rem;"></div>
+                                    <a class="action-placeholder w-100" href="tel:+639109005555" aria-label="Contact placeholder"></a>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-12 booking-bottom">
-                            <div class="row g-4">
-                                @foreach (range(1, 3) as $group)
-                                    <div class="col-12 col-md-4" aria-hidden="true">
-                                        <div class="booking-lines">
-                                            <span class="wire-line wire-green w-75"></span>
-                                            @foreach (range(1, 4) as $item)
-                                                <div class="booking-list-item"><span class="wire-line wire-muted w-100"></span></div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                @endforeach
                             </div>
                         </div>
                     </div>
@@ -819,85 +692,59 @@
         <section class="gallery-section section-pad" id="gallery" aria-label="Gallery">
             <div class="container">
                 <div class="section-heading" aria-hidden="true">
-                    <div class="eyebrow-placeholder mx-auto"></div>
                     <div class="section-heading-lines">
                         <span class="wire-line wire-green wire-line-large w-75"></span>
-                        <span class="wire-line wire-muted w-75"></span>
-                    </div>
-                    <div class="gallery-filters">
-                        @foreach (range(1, 5) as $filter)
-                            <span class="gallery-filter-placeholder"></span>
-                        @endforeach
+                        <span class="wire-line wire-muted w-50"></span>
                     </div>
                 </div>
                 <div class="row g-3">
-                    @foreach (range(1, 6) as $photo)
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="gallery-placeholder" role="img" aria-label="Decorative photo placeholder"></div>
+                    @foreach (range(1, 3) as $photo)
+                        <div class="col-12 col-md-4">
+                            <div class="gallery-placeholder" role="img" aria-label="Decorative resort photo placeholder"></div>
                         </div>
                     @endforeach
                 </div>
             </div>
         </section>
 
-        <section class="directions-section section-pad" id="directions" aria-label="Directions">
+        <section class="about-section section-pad" id="directions" aria-label="Location and directions">
             <div class="container">
                 <div class="section-heading" aria-hidden="true">
-                    <div class="eyebrow-placeholder mx-auto"></div>
                     <div class="section-heading-lines">
                         <span class="wire-line wire-green wire-line-large w-75"></span>
-                        <span class="wire-line wire-muted w-75"></span>
+                        <span class="wire-line wire-muted w-50"></span>
                     </div>
                 </div>
                 <div class="row g-4 align-items-stretch">
-                    <div class="col-12 col-lg-5">
+                    <div class="col-12 col-lg-6">
                         <div class="map-placeholder h-100" role="img" aria-label="Decorative map placeholder"><span class="map-pin" aria-hidden="true"></span></div>
                     </div>
-                    <div class="col-12 col-lg-7">
-                        <div class="row g-3 h-100">
-                            @foreach (range(1, 3) as $route)
-                                <div class="{{ $route === 3 ? 'col-12' : 'col-12 col-md-6' }}" aria-hidden="true">
-                                    <article class="direction-card">
-                                        <div class="direction-lines">
-                                            <span class="wire-line wire-green w-75"></span>
-                                            <span class="wire-line wire-muted w-100"></span>
-                                            <span class="wire-line wire-muted w-90"></span>
-                                            <span class="wire-line wire-muted w-75"></span>
-                                        </div>
-                                    </article>
-                                </div>
-                            @endforeach
+                    <div class="col-12 col-lg-6">
+                        <div class="direction-lines h-100 justify-content-center p-3 p-lg-4" aria-hidden="true">
+                            <span class="wire-line wire-green wire-line-medium w-75"></span>
+                            <span class="wire-line wire-muted w-100"></span>
+                            <span class="wire-line wire-muted w-100"></span>
+                            <span class="wire-line wire-muted w-75"></span>
+                            <span class="wire-line wire-green wire-line-medium w-50 mt-3"></span>
+                            <span class="wire-line wire-muted w-100"></span>
+                            <span class="wire-line wire-muted w-75"></span>
                         </div>
                     </div>
-                </div>
-                <div class="travel-note-placeholder mt-4" aria-hidden="true">
-                    <span class="wire-line wire-muted w-100"></span>
-                    <span class="wire-line wire-muted w-75"></span>
                 </div>
             </div>
         </section>
 
-        <section class="contact-section section-pad" id="contact" aria-label="Contact">
+        <section class="contact-section section-pad" id="contact" aria-label="Contact information">
             <div class="container">
-                <div class="section-heading" aria-hidden="true">
-                    <div class="eyebrow-placeholder mx-auto"></div>
-                    <div class="section-heading-lines">
-                        <span class="wire-line wire-light wire-line-large w-75"></span>
-                        <span class="wire-line w-75"></span>
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-8" aria-hidden="true">
+                        <div class="wire-line wire-light wire-line-large w-75"></div>
+                        <div class="wire-line wire-light-muted mt-3 w-75"></div>
+                        <div class="wire-line wire-light-muted mt-2 w-50"></div>
                     </div>
-                </div>
-                <div class="row g-3" aria-hidden="true">
-                    @foreach (range(1, 3) as $contact)
-                        <div class="col-12 col-md-4">
-                            <div class="contact-card">
-                                <span class="wire-line wire-amber wire-line-thin w-25"></span>
-                                <span class="wire-line w-75 mt-3"></span>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-                <div class="text-center mt-4">
-                    <a class="action-placeholder" href="tel:+639109005555" aria-label="Call"></a>
+                    <div class="col-12 col-lg-4 text-lg-end">
+                        <a class="action-placeholder" href="tel:+639109005555" aria-label="Contact placeholder"></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -907,13 +754,9 @@
         <div class="container" aria-hidden="true">
             <div class="row align-items-center gy-3">
                 <div class="col-12 col-md-6">
-                    <span class="site-brand">
-                        <span class="brand-tree"></span>
-                        <span class="d-grid gap-2">
-                            <span class="wire-line wire-light" style="width: 7rem;"></span>
-                            <span class="wire-line wire-light-muted wire-line-thin" style="width: 4.5rem;"></span>
-                        </span>
-                    </span>
+                    <a class="site-brand" href="#home" aria-label="Home">
+                        <img class="site-logo" src="{{ asset('assets/images/secret-forest-logo.png') }}" alt="Secret Forest Campsite Resort">
+                    </a>
                 </div>
                 <div class="col-12 col-md-6">
                     <div class="footer-lines">
@@ -924,7 +767,7 @@
                 </div>
                 <div class="col-12">
                     <div class="footer-rule"></div>
-                    <span class="wire-line wire-light-muted wire-line-thin" style="width: 13rem;"></span>
+                    <span class="wire-line wire-muted wire-line-thin" style="width: 13rem;"></span>
                 </div>
             </div>
         </div>
