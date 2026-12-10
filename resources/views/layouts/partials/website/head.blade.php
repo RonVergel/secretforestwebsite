@@ -73,14 +73,6 @@
         height: clamp(2.2rem, 5vw, 4.5rem);
     }
 
-    .wire-light {
-        background: rgba(255, 255, 255, 0.88);
-    }
-
-    .wire-light-muted {
-        background: rgba(255, 255, 255, 0.48);
-    }
-
     .wire-green {
         background: rgba(40, 96, 68, 0.38);
     }
@@ -250,15 +242,6 @@
         font-size: clamp(1.05rem, 2vw, 1.25rem);
         line-height: 1.65;
         text-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .action-placeholder {
-        display: inline-block;
-        width: 10rem;
-        height: 3.25rem;
-        border: 0;
-        border-radius: 0.25rem;
-        background: var(--forest-deep);
     }
 
     .section-pad {
@@ -626,6 +609,167 @@
         font-weight: 600;
     }
 
+    .amenity-booking-section {
+        background: #fff;
+    }
+
+    .amenity-booking-heading {
+        display: grid;
+        justify-items: center;
+        gap: 0.7rem;
+        max-width: 42rem;
+        margin: 0 auto 2.5rem;
+    }
+
+    .amenity-booking-heading-title,
+    .amenity-booking-heading-copy {
+        display: block;
+        background: var(--forest-border);
+    }
+
+    .amenity-booking-heading-title {
+        width: min(58%, 18rem);
+        height: 1.4rem;
+        background: rgba(40, 96, 68, 0.62);
+    }
+
+    .amenity-booking-heading-copy {
+        width: min(100%, 34rem);
+        height: 0.55rem;
+    }
+
+    .amenity-booking-heading-copy-short {
+        width: min(70%, 24rem);
+    }
+
+    .amenity-booking-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .amenity-booking-card {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--forest-border);
+        background: #fff;
+    }
+
+    .amenity-booking-card-image {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(145deg, #dbe7d4 0 36%, #9cb48e 37% 64%, #41674f 65%);
+    }
+
+    .amenity-booking-card-tone-2 .amenity-booking-card-image {
+        background: linear-gradient(145deg, #e4e9d8 0 34%, #b6c69a 35% 63%, #597d61 64%);
+    }
+
+    .amenity-booking-card-tone-3 .amenity-booking-card-image {
+        background: linear-gradient(145deg, #e4e8d8 0 34%, #83a28a 35% 63%, #365d49 64%);
+    }
+
+    .amenity-booking-card-tone-4 .amenity-booking-card-image {
+        background: linear-gradient(145deg, #e7e8d4 0 33%, #a9ba8d 34% 62%, #466a50 63%);
+    }
+
+    .amenity-booking-card-image::before {
+        position: absolute;
+        right: -5%;
+        bottom: -28%;
+        left: -5%;
+        height: 72%;
+        background: rgba(28, 56, 43, 0.36);
+        clip-path: polygon(0 66%, 22% 30%, 43% 55%, 68% 12%, 100% 65%, 100% 100%, 0 100%);
+        content: "";
+    }
+
+    .amenity-booking-card-image::after {
+        position: absolute;
+        top: 12%;
+        right: 12%;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: rgba(215, 164, 90, 0.82);
+        content: "";
+    }
+
+    .amenity-booking-card-body {
+        padding: 1rem;
+    }
+
+    .amenity-booking-card-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .amenity-booking-icon-wire {
+        width: 2.25rem;
+        height: 2.25rem;
+        flex: 0 0 2.25rem;
+        border: 1px solid var(--forest-border);
+        background: var(--forest-sage);
+    }
+
+    .amenity-booking-card-copy {
+        display: grid;
+        flex: 1;
+        gap: 0.45rem;
+    }
+
+    .amenity-booking-wire {
+        display: block;
+        height: 0.5rem;
+        background: var(--forest-border);
+    }
+
+    .amenity-booking-wire-title {
+        width: 68%;
+        height: 0.8rem;
+        background: rgba(40, 96, 68, 0.62);
+    }
+
+    .amenity-booking-wire-copy {
+        width: 100%;
+        background: rgba(104, 117, 107, 0.24);
+    }
+
+    .amenity-booking-wire-description {
+        width: 88%;
+        height: 0.42rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .amenity-booking-wire-description-short {
+        width: 58%;
+    }
+
+    .amenity-booking-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 0.9rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--forest-border);
+    }
+
+    .amenity-booking-wire-price {
+        width: 28%;
+        height: 0.6rem;
+        background: rgba(215, 164, 90, 0.78);
+    }
+
+    .amenity-booking-wire-action {
+        width: 6rem;
+        height: 2rem;
+        background: var(--forest-deep);
+    }
+
     .stays-section {
         background: var(--forest-sage);
     }
@@ -810,7 +954,6 @@
 
     .booking-guide-grid {
         display: grid;
-        height: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
     }
@@ -827,13 +970,13 @@
     .booking-guide-figure img {
         display: block;
         width: 100%;
-        height: 230px;
+        height: auto;
+        max-height: 230px;
         background: var(--forest-ivory);
         object-fit: contain;
     }
 
     .booking-guide-figure figcaption {
-        flex: 1;
         padding: 0.8rem 1rem;
         color: var(--forest-muted);
         font-size: 0.85rem;
@@ -841,7 +984,7 @@
     }
 
     .booking-guide-grid-parking .booking-guide-figure img {
-        height: 200px;
+        max-height: 200px;
     }
 
     .map-placeholder {
@@ -873,15 +1016,6 @@
 
     .direction-copy p:last-of-type {
         margin-bottom: 1rem;
-    }
-
-    .contact-section {
-        color: var(--forest-deep);
-        background: var(--forest-ivory);
-    }
-
-    .contact-section .wire-line {
-        background: rgba(40, 96, 68, 0.3);
     }
 
     .site-footer {
@@ -924,6 +1058,12 @@
 
     .mobile-booking-bar {
         display: none;
+    }
+
+    @media (min-width: 768px) and (max-width: 991.98px) {
+        .amenity-booking-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     @media (min-width: 768px) {
@@ -995,6 +1135,10 @@
 
         .booking-contact-panel .btn {
             width: 100%;
+        }
+
+        .amenity-booking-grid {
+            grid-template-columns: 1fr;
         }
 
         .booking-inclusion-list-shared {
