@@ -51,37 +51,163 @@
                 <path d="M3 22c2 1 4-1 6 0s4-1 6 0 4-1 6 0"></path>
             </symbol>
         </svg>
+        @php
+            $amenities = [
+                [
+                    'title' => 'A-Frame Houses & Mini Pools',
+                    'description' => 'Stay overnight in an A-frame house with a private mini pool, suited for up to four guests.',
+                    'icon' => 'ahouse',
+                    'slug' => 'a-frame-houses-mini-pools',
+                    'photos' => [
+                        ['file' => 'resort-ahouse-1.jpg', 'alt' => 'A-frame accommodation beside a private pool', 'caption' => 'A-frame house and mini pool'],
+                        ['file' => 'amenities-6.jpg', 'alt' => 'Resort swimming pool overlooking forested hills', 'caption' => 'A pool with a mountain view'],
+                    ],
+                ],
+                [
+                    'title' => 'Camping Grounds',
+                    'description' => 'Pitch your own tent and wake up to the cool mountain air and surrounding scenery.',
+                    'icon' => 'tent',
+                    'slug' => 'camping-grounds',
+                    'photos' => [
+                        ['file' => 'resort-campsite-1.jpg', 'alt' => 'Tents set up at the campsite among forested mountains', 'caption' => 'Campsite among the mountains'],
+                        ['file' => 'resort-amenities-6.jpg', 'alt' => 'Tents set up in the resort camping grounds', 'caption' => 'Tents at the camping grounds'],
+                    ],
+                ],
+                [
+                    'title' => 'Cool Mountain Breeze',
+                    'description' => 'Enjoy the crisp air and misty mountain weather, especially in the evening and early morning.',
+                    'icon' => 'breeze',
+                    'slug' => 'cool-mountain-breeze',
+                    'photos' => [
+                        ['file' => 'secret-forest-hero.jpg', 'alt' => 'Mountain campsite surrounded by forest', 'caption' => 'Mountain air at the campsite'],
+                        ['file' => 'secret-forest-aerial.jpg', 'alt' => 'Forest canopy surrounding the resort', 'caption' => 'The resort among the forested hills'],
+                    ],
+                ],
+                [
+                    'title' => 'Nature Trails',
+                    'description' => 'Explore uphill and downhill trails across the resort\'s five-hectare property.',
+                    'icon' => 'trail',
+                    'slug' => 'nature-trails',
+                    'photos' => [
+                        ['file' => 'resort-nature-1.jpg', 'alt' => 'Rocky nature trail beside a forest stream', 'caption' => 'A trail through the forest'],
+                        ['file' => 'nature-2.jpg', 'alt' => 'Waterfall and stream among dense forest plants', 'caption' => 'A forest walk to the falls'],
+                    ],
+                ],
+                [
+                    'title' => 'Creekside Walks',
+                    'description' => 'Take a walk beside the creeks that flow around parts of the campsite.',
+                    'icon' => 'creek',
+                    'slug' => 'creekside-walks',
+                    'photos' => [
+                        ['file' => 'resort-nature-1.jpg', 'alt' => 'Shallow creek flowing through the forest', 'caption' => 'A creek through the forest'],
+                        ['file' => 'resort-nature-3.jpg', 'alt' => 'Visitor enjoying the clear creek', 'caption' => 'A quiet moment by the creek'],
+                    ],
+                ],
+                [
+                    'title' => 'Mountain & Forest Views',
+                    'description' => 'Slow down and take in the forested slopes and mountain views around Sinuda.',
+                    'icon' => 'mountain',
+                    'slug' => 'mountain-forest-views',
+                    'photos' => [
+                        ['file' => 'secret-forest-aerial.jpg', 'alt' => 'Aerial view of the resort nestled in forest', 'caption' => 'The resort from above'],
+                        ['file' => 'secret-forest-hero.jpg', 'alt' => 'Mountain scenery around the campsite', 'caption' => 'Forest and mountain scenery'],
+                    ],
+                ],
+                [
+                    'title' => 'Waterfalls',
+                    'description' => 'Discover two waterfalls on the property, a refreshing stop along your nature walk.',
+                    'icon' => 'waterfall',
+                    'slug' => 'waterfalls',
+                    'photos' => [
+                        ['file' => 'nature-2.jpg', 'alt' => 'Waterfall flowing through the forest', 'caption' => 'A waterfall on the property'],
+                        ['file' => 'resort-nature-1.jpg', 'alt' => 'Forest stream running over rocks', 'caption' => 'The stream below the falls'],
+                    ],
+                ],
+                [
+                    'title' => 'Bonfire Area',
+                    'description' => 'Gather around the fire pit and share a relaxed evening with family or friends.',
+                    'icon' => 'bonfire',
+                    'slug' => 'bonfire-area',
+                    'photos' => [
+                        ['file' => 'resort-campsite-1.jpg', 'alt' => 'Campsite with tents and shared outdoor space', 'caption' => 'The campsite gathering area'],
+                        ['file' => 'secret-forest-aerial.jpg', 'alt' => 'Open campsite clearing surrounded by forest', 'caption' => 'Open space at the campsite'],
+                    ],
+                ],
+                [
+                    'title' => 'Native Huts',
+                    'description' => 'Choose a small or big native hut for a simple overnight stay close to nature.',
+                    'icon' => 'hut',
+                    'slug' => 'native-huts',
+                    'photos' => [
+                        ['file' => 'smallhut-1.jpg', 'alt' => 'Native huts with green roofs at the resort', 'caption' => 'Native huts among the hills'],
+                        ['file' => 'resort-amenities-1.jpg', 'alt' => 'Resort huts and nearby shared facilities', 'caption' => 'Huts and shared facilities'],
+                    ],
+                ],
+                [
+                    'title' => 'Activity Area',
+                    'description' => 'Make use of the roofed activity area for group gatherings and outdoor activities.',
+                    'icon' => 'activity',
+                    'slug' => 'activity-area',
+                    'photos' => [
+                        ['file' => 'resort-amenities-3.jpg', 'alt' => 'Covered resort area set up for guests', 'caption' => 'The covered activity area'],
+                        ['file' => 'secret-forest-aerial.jpg', 'alt' => 'Aerial view of the resort grounds and shared spaces', 'caption' => 'Shared spaces around the resort'],
+                    ],
+                ],
+                [
+                    'title' => 'Cooking Area',
+                    'description' => 'Prepare your meals in the shared cooking area, with cooking utensils available for guests.',
+                    'icon' => 'cooking',
+                    'slug' => 'cooking-area',
+                    'photos' => [
+                        ['file' => 'resort-amenities-5.jpg', 'alt' => 'Covered shared dining area with tables at the resort', 'caption' => 'Shared dining space'],
+                        ['file' => 'smallhut-1.jpg', 'alt' => 'Outdoor tables beside native huts', 'caption' => 'Outdoor dining tables'],
+                    ],
+                ],
+                [
+                    'title' => 'Shared Resort Facilities',
+                    'description' => 'Enjoy shared pools, dining areas, Wi-Fi, and other facilities during your visit.',
+                    'icon' => 'facilities',
+                    'slug' => 'shared-resort-facilities',
+                    'photos' => [
+                        ['file' => 'amenities-6.jpg', 'alt' => 'Resort swimming pool overlooking forested hills', 'caption' => 'Shared swimming pool'],
+                        ['file' => 'resort-amenities-5.jpg', 'alt' => 'Covered shared dining area with tables at the resort', 'caption' => 'Dining and gathering area'],
+                        ['file' => 'resort-amenities-1.jpg', 'alt' => 'Native huts and shared facilities at the resort', 'caption' => 'Huts and shared facilities'],
+                    ],
+                ],
+            ];
+        @endphp
         <div class="section-heading">
             <h2 class="section-title">Make Room for the Outdoors</h2>
             <p class="section-description">Enjoy mountain air, forest trails, and relaxing places to stay at Secret Forest Campsite Resort.</p>
         </div>
-        <div class="row g-3">
-            @foreach ([
-                ['A-Frame Houses & Mini Pools', 'Stay overnight in an A-frame house with a private mini pool, suited for up to four guests.', 'ahouse'],
-                ['Camping Grounds', 'Pitch your own tent and wake up to the cool mountain air and surrounding scenery.', 'tent'],
-                ['Cool Mountain Breeze', 'Enjoy the crisp air and misty mountain weather, especially in the evening and early morning.', 'breeze'],
-                ['Nature Trails', 'Explore uphill and downhill trails across the resort\'s five-hectare property.', 'trail'],
-                ['Creekside Walks', 'Take a walk beside the creeks that flow around parts of the campsite.', 'creek'],
-                ['Mountain & Forest Views', 'Slow down and take in the forested slopes and mountain views around Sinuda.', 'mountain'],
-                ['Waterfalls', 'Discover two waterfalls on the property, a refreshing stop along your nature walk.', 'waterfall'],
-                ['Bonfire Area', 'Gather around the fire pit and share a relaxed evening with family or friends.', 'bonfire'],
-                ['Native Huts', 'Choose a small or big native hut for a simple overnight stay close to nature.', 'hut'],
-                ['Activity Area', 'Make use of the roofed activity area for group gatherings and outdoor activities.', 'activity'],
-                ['Cooking Area', 'Prepare your meals in the shared cooking area, with cooking utensils available for guests.', 'cooking'],
-                ['Shared Resort Facilities', 'Enjoy shared pools, dining areas, Wi-Fi, and other facilities during your visit.', 'facilities'],
-            ] as [$title, $description, $icon])
-                <div class="col-12 col-md-6 col-lg-4">
+        <div class="row g-3 amenity-grid" id="amenityGrid">
+            @foreach ($amenities as $index => $amenity)
+                <div class="col-12 col-md-6 col-lg-4 amenity-grid-item" id="amenity-{{ $amenity['slug'] }}" data-amenity-card="{{ $index }}">
                     <article class="amenity-card">
-                        <svg class="highlight-icon d-block" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <use href="#amenity-icon-{{ $icon }}"></use>
-                        </svg>
-                        <div class="amenity-lines">
-                            <h3>{{ $title }}</h3>
-                            <p>{{ $description }}</p>
-                        </div>
+                        <button class="amenity-card-toggle" type="button" aria-expanded="false" aria-controls="amenityGallery" aria-label="Show or hide photos for {{ $amenity['title'] }}" data-amenity-index="{{ $index }}" data-amenity-slug="{{ $amenity['slug'] }}">
+                            <svg class="highlight-icon d-block" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <use href="#amenity-icon-{{ $amenity['icon'] }}"></use>
+                            </svg>
+                            <span class="amenity-lines">
+                                <span class="amenity-card-title" role="heading" aria-level="3">{{ $amenity['title'] }}</span>
+                                <span class="amenity-card-description">{{ $amenity['description'] }}</span>
+                            </span>
+                        </button>
                     </article>
                 </div>
             @endforeach
+            <div class="col-12 col-md-8 amenity-gallery-column" id="amenityGallery" role="region" hidden aria-label="Related amenity photos">
+                @foreach ($amenities as $index => $amenity)
+                    <div class="amenity-photo-grid" data-amenity-photos="{{ $index }}" hidden>
+                        @foreach ($amenity['photos'] as $photo)
+                            <figure class="amenity-photo">
+                                <img src="{{ asset('assets/images/' . $photo['file']) }}" alt="{{ $photo['alt'] }}" loading="lazy">
+                                <figcaption>{{ $photo['caption'] }}</figcaption>
+                            </figure>
+                        @endforeach
+                    </div>
+                @endforeach
+            </div>
         </div>
     </div>
 </section>

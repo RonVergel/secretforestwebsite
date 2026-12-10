@@ -53,11 +53,12 @@
                         <p>Kitaotao, Bukidnon, Philippines</p>
                         <p>From Davao City, the resort is about 15-20 minutes beyond the Davao-Bukidnon checkpoint. Turn right onto the bypass road after Sinuda National High School.</p>
                         <p>Coming from Bukidnon, turn left before Sinuda National High School.</p>
-                        <p><strong>Road note:</strong> The resort advises that Google Maps may show the wrong final access road. Follow the turn instructions above and call ahead if unsure.</p>
+                        <p><strong>Road note:</strong> Use Waze for the final approach. Google Maps may show the wrong road to the resort.</p>
                         <div class="d-flex flex-wrap align-items-center gap-3">
-                            <a class="btn btn-success btn-curved-square px-4" href="https://www.google.com/maps/dir/?api=1&amp;destination=7.5530081%2C125.2489481&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Get Directions in Google Maps</a>
+                            <a class="btn btn-success btn-curved-square px-4" href="https://waze.com/ul?q=Secret%20Forest%20Campsite%20Resort%2C%20Sitio%20Bacayan%2C%20Brgy.%20Sinuda%2C%20Kitaotao%2C%20Bukidnon&amp;ll=7.5530081%2C125.2489481&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Navigate to Secret Forest Campsite Resort in Waze</a>
                             <a class="text-success" href="tel:+639109005555">Call +63 910 900 5555</a>
                         </div>
+                        <p class="waze-destination-note mt-3"><strong>Waze destination:</strong> Sitio Bacayan, Brgy. Sinuda, Kitaotao, Bukidnon. If the app shows "Dropped pin," confirm the resort entrance coordinates: 7.5530081, 125.2489481.</p>
                     </div>
                 </div>
             </div>

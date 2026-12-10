@@ -6,7 +6,7 @@ use Tests\TestCase;
 
 class HomepageLayoutTest extends TestCase
 {
-    public function test_homepage_includes_resort_photos_and_google_map(): void
+    public function test_homepage_includes_resort_photos_and_waze_directions(): void
     {
         $response = $this->get('/');
 
@@ -17,8 +17,8 @@ class HomepageLayoutTest extends TestCase
             ->assertSee('7.5530081,125.2489481')
             ->assertSee('q=Secret+Forest+Campsite+Resort', false)
             ->assertSee('t=k', false)
-            ->assertSee('google.com/maps/dir/?api=1', false)
-            ->assertSee('destination=7.5530081%2C125.2489481', false)
+            ->assertSee('https://waze.com/ul?q=Secret%20Forest%20Campsite%20Resort%2C%20Sitio%20Bacayan%2C%20Brgy.%20Sinuda%2C%20Kitaotao%2C%20Bukidnon&amp;ll=7.5530081%2C125.2489481&amp;navigate=yes', false)
+            ->assertDontSee('google.com/maps/dir', false)
             ->assertSee('btn-curved-square', false)
             ->assertDontSee('rounded-pill', false)
             ->assertSee('<iframe', false);
@@ -46,13 +46,35 @@ class HomepageLayoutTest extends TestCase
             'Cooking Area',
             'Shared Resort Facilities',
             'Sitio Bacayan, Brgy. Sinuda',
-            'The resort advises that Google Maps may show the wrong final access road.',
-            'Get Directions in Google Maps',
+            'Use Waze for the final approach. Google Maps may show the wrong road to the resort.',
+            'Navigate to Secret Forest Campsite Resort in Waze',
+            'confirm the resort entrance coordinates',
             'About Secret Forest',
             'a peaceful place to step away from busy city life',
         ] as $text) {
             $response->assertSeeText($text);
         }
+    }
+
+    public function test_homepage_renders_accessible_amenity_photo_galleries(): void
+    {
+        $response = $this->get('/');
+        $content = (string) $response->getContent();
+
+        $response->assertOk()
+            ->assertSee('id="amenityGallery"', false)
+            ->assertSee('aria-label="Related amenity photos"', false)
+            ->assertDontSee('id="amenityGalleryTitle"', false)
+            ->assertSee('id="amenity-a-frame-houses-mini-pools"', false)
+            ->assertSee('resort-ahouse-1.jpg')
+            ->assertSee('resort-campsite-1.jpg')
+            ->assertSee('resort-nature-1.jpg')
+            ->assertSee('resort-amenities-5.jpg')
+            ->assertSee('resort-amenities-6.jpg');
+
+        $this->assertSame(12, substr_count($content, 'aria-controls="amenityGallery"'));
+        $this->assertSame(12, substr_count($content, 'data-amenity-slug='));
+        $this->assertSame(12, substr_count($content, 'class="amenity-photo-grid" data-amenity-photos='));
     }
 
     public function test_homepage_shows_section_navigation_and_resort_hero_copy(): void
@@ -68,14 +90,23 @@ class HomepageLayoutTest extends TestCase
             ->assertSeeText('Infinit Group')
             ->assertSeeText('Amenities')
             ->assertSeeText('Booking')
-            ->assertSeeText('Image Gallery')
             ->assertSeeText('Book Now')
             ->assertSeeText('Explore Amenities')
             ->assertSee('href="#about"', false)
             ->assertSee('href="#amenities"', false)
             ->assertSee('href="#booking"', false)
-            ->assertSee('href="#gallery"', false)
+            ->assertSee('href="#booking-inclusions"', false)
+            ->assertDontSee('Image Gallery')
+            ->assertDontSee('id="gallery"', false)
             ->assertDontSee('id="infinit-group"', false);
+
+        foreach ([
+            'https://www.infinitlms.com/',
+            'https://www.infinitwebsolutions.com/',
+            'https://secretforestph.com/pos/login',
+        ] as $url) {
+            $response->assertSee('href="'.$url.'"', false);
+        }
 
         $navigationStart = strpos($content, '<ul class="navbar-nav');
         $navigationEnd = strpos($content, '</ul>', $navigationStart);
@@ -83,8 +114,7 @@ class HomepageLayoutTest extends TestCase
         $navigationItems = [
             'href="#home"',
             'href="#amenities"',
-            'href="#booking"',
-            'href="#gallery"',
+            'href="#booking-inclusions"',
             'href="#about"',
             'Infinit Group',
         ];
@@ -97,6 +127,19 @@ class HomepageLayoutTest extends TestCase
             $this->assertTrue($itemPosition > $previousPosition);
             $previousPosition = $itemPosition;
         }
+    }
+
+    public function test_homepage_footer_shows_copyright_business_name_and_developer(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk()
+            ->assertSeeText('Copyright '.now()->year.' Secret Forest Campsite Resort. All Rights Reserved.')
+            ->assertSeeText("Secret Forest's official business name is")
+            ->assertSeeText('Siang Mountain Resort.')
+            ->assertSeeText('This site is developed and maintained by')
+            ->assertSeeText('Infinit Solutions')
+            ->assertSee('href="https://www.infinitwebsolutions.com/"', false);
     }
 
     public function test_homepage_shows_booking_inclusions_before_accommodation_rates(): void
@@ -114,7 +157,20 @@ class HomepageLayoutTest extends TestCase
             ->assertSeeText('Exclusive mini pool')
             ->assertSeeText('Personal refrigerator')
             ->assertSeeText('1:00 PM')
-            ->assertSeeText('12:00 PM the following day');
+            ->assertSeeText('12:00 PM the following day')
+            ->assertSeeText('Accommodation & Rates')
+            ->assertSeeText('A-House')
+            ->assertSeeText('Small Native Hut')
+            ->assertSeeText('Big Native Hut')
+            ->assertSeeText('Tent Pitching')
+            ->assertSeeText('Exclusive Resort Stay')
+            ->assertSeeText('₱2,000.00')
+            ->assertSeeText('₱2,500.00')
+            ->assertSeeText('₱4,000.00')
+            ->assertSeeText('₱5,000.00')
+            ->assertSeeText('₱500.00')
+            ->assertSeeText('+₱100.00')
+            ->assertSeeText('₱10,000.00');
 
         $inclusionsPosition = strpos($content, 'id="booking-inclusions"');
         $staysPosition = strpos($content, 'id="stays"');
@@ -122,6 +178,27 @@ class HomepageLayoutTest extends TestCase
         $this->assertNotFalse($inclusionsPosition);
         $this->assertNotFalse($staysPosition);
         $this->assertTrue($inclusionsPosition < $staysPosition);
+    }
+
+    public function test_homepage_shows_booking_travel_and_guest_preparation_details(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk()
+            ->assertSeeText('Reservations are required.')
+            ->assertSeeText('Common Amenities')
+            ->assertSeeText('Roads & Parking')
+            ->assertSeeText('From Davao City')
+            ->assertSeeText('Coming by public transport')
+            ->assertSeeText('Road Conditions & Parking')
+            ->assertSeeText('What to Bring')
+            ->assertSeeText('Dining and cooking utensils')
+            ->assertSeeText('What to Expect')
+            ->assertSeeText('Cold spring water is available but is not recommended for drinking.')
+            ->assertSee('resort-directions-map-1.jpg')
+            ->assertSee('resort-directions-map-2.jpg')
+            ->assertSee('resort-road-entrance.jpg')
+            ->assertSee('resort-parking-area.jpg');
     }
 
     public function test_homepage_places_about_us_before_footer_after_all_amenities(): void

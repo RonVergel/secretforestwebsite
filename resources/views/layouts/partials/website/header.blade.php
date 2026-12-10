@@ -11,10 +11,16 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-3 py-lg-0">
                     <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#booking">Booking</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#gallery">Image Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#booking-inclusions">Booking</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
-                    <li class="nav-item"><span class="nav-link disabled" aria-disabled="true">Infinit Group</span></li>
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle" id="infinitGroupDropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false">Infinit Group</button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="infinitGroupDropdown">
+                            <li><a class="dropdown-item" href="https://www.infinitlms.com/" target="_blank" rel="noopener noreferrer">Infinit LMS</a></li>
+                            <li><a class="dropdown-item" href="https://www.infinitwebsolutions.com/" target="_blank" rel="noopener noreferrer">Infinit Web Solutions</a></li>
+                            <li><a class="dropdown-item" href="https://secretforestph.com/pos/login" target="_blank" rel="noopener noreferrer">Infinit POS</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item ms-lg-2"><a class="btn nav-booking-button btn-curved-square px-4" href="#booking">Book Now</a></li>
                 </ul>
             </div>
