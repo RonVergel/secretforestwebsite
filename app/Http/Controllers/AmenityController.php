@@ -8,45 +8,133 @@ class AmenityController extends Controller
     {
         $amenities = [
             
-            // 1. A-FRAME HOUSES
-            'a-frame-houses' => [
-                'title' => 'A-FRAME HOUSES & MINI POOLS',
-                'short_desc' => 'Stay overnight in an A-frame house with a private mini pool, suited for up to four guests. Perfect for couples and small families looking for a quiet mountain retreat.',
+            // 1. MINI A-HOUSE
+            'mini-a-frame-house' => [
+                'title' => 'MINI A-FRAME HOUSE', // Updated to match screenshot
+                'short_desc' => 'A cozy A-frame retreat with a private mini pool, perfect for couples or small families seeking a quiet mountain getaway.',
                 'photos' => [
-                    'assets/images/amenities-1.jpg',
-                    'assets/images/amenities-2.jpg',
-                    'assets/images/amenities-3.jpg',
+                    'assets/images/mini-a-house/mini-a-house-cover.jpg',
+                    'assets/images/mini-a-house/mini-1.jpg',
+                    'assets/images/mini-a-house/mini-2.jpg',
+                    'assets/images/mini-a-house/mini-3.jpg',
+                    'assets/images/mini-a-house/mini-4.jpg',
+                    'assets/images/mini-a-house/mini-5.jpg',
+                    'assets/images/mini-a-house/mini-6.jpg',
+                    'assets/images/mini-a-house/mini-7.jpg',
+                    'assets/images/mini-a-house/mini-8.jpg',
                 ],
-                'details' => [
-                    'Capacity' => 'Up to 4 Guests',
-                    'Mini Pool' => 'Private & Exclusive',
-                    'Refrigerator' => 'Personal Ref Included',
-                    'Check-in' => '1:00 PM',
-                    'Check-out' => '12:00 PM (Next day)',
-                    'Categories' => 'Overnight Stay, A-Frame',
+                'inclusions' => [
+                    'ACCOMMODATION INCLUSIONS' => [ // Updated to match screenshot
+                        '2-4 Persons Capacity',
+                        'Exclusive Mini Pool',
+                        'Personal Refrigerator',
+                        'Dinnerwares',
+                        'Use of Stove for Cooking',
+                        'Cooking Utensils',
+                    ],
+                    'COMMON/SHARED AMENITIES' => [ // Updated to match screenshot
+                        'Common Kiddie Pool Area',
+                        'Fire Pits',
+                        'Kitchen Area',
+                        'C.R. and Bath',
+                    ],
+                ],
+            ],
+                     // 2. OPEN A-HOUSE (Updated to match screenshot)
+            'open-a-frame-house' => [
+                'title' => 'DATU SISIMAN OPEN A-HOUSE', // Added Datu Sisiman to match screenshot
+                'short_desc' => 'A spacious 2-floor A-frame with a private pool, built for large groups and family reunions surrounded by mountain views.',
+                'photos' => [
+                    'assets/images/open-a-house/open-a-house-cover.jpg',
+                    'assets/images/open-a-house/open-1.jpg',
+                    'assets/images/open-a-house/open-2.jpg',
+                    'assets/images/open-a-house/open-3.jpg',
+                    'assets/images/open-a-house/open-4.jpg',
+                    'assets/images/open-a-house/open-5.jpg',
+                    'assets/images/open-a-house/open-6.jpg',
+                    'assets/images/open-a-house/open-7.jpg',
+                    'assets/images/open-a-house/open-8.jpg',
+                    'assets/images/open-a-house/open-9.jpg',
+                    'assets/images/open-a-house/open-10.jpg',
+                    'assets/images/open-a-house/open-11.jpg',
+                ],
+                'inclusions' => [
+                    'ACCOMMODATION INCLUSIONS' => [ // Updated to match screenshot
+                        '12 Persons Capacity (3 Floors)',
+                        'Own C.R. and Bath',
+                        'Dinnerwares',
+                        'Use of Stove for Cooking',
+                        'Cooking Utensils',
+                        'Own Kitchen Area',
+                        'Refrigerator',
+                        'Overlooking Balcony/Indoor Tent Area',
+                    ],
+                    'COMMON/SHARED AMENITIES' => [ // Updated to match screenshot
+                        'Common Kiddie Pool Area',
+                        'Fire Pits',
+                    ],
                 ],
             ],
 
-            // 2. CAMPING GROUNDS
-            'camping-grounds' => [
-                'title' => 'CAMPING GROUNDS',
-                'short_desc' => 'Pitch your own tent and wake up to the cool mountain air and surrounding scenery. A true outdoor experience surrounded by pine trees and fresh air.',
+            // 3. SMALL HUT
+            'small-hut' => [
+                'title' => 'SMALL HUT',
+                'short_desc' => 'A charming, budget-friendly native hut for a simple overnight stay, offering the full Secret Forest experience close to nature.',
                 'photos' => [
-                    'assets/images/amenities-2.jpg',
-                    'assets/images/amenities-4.jpg',
-                    'assets/images/amenities-5.jpg',
+                    'assets/images/small-hut/small-hut-cover.jpg',
+                    'assets/images/small-hut/small-hut-1.jpg',
+                    'assets/images/small-hut/small-hut-2.jpg',
+                    'assets/images/small-hut/small-hut-3.jpg',
+                    'assets/images/small-hut/small-hut-4.jpg',
+                    'assets/images/small-hut/small-hut-5.jpg',
+                    'assets/images/small-hut/small-hut-6.jpg',
                 ],
-                'details' => [
-                    'Capacity' => 'Bring Your Own Tent',
-                    'Cooking Area' => 'Shared Stove & Utensils',
-                    'Facilities' => 'Access to Comfort Rooms',
-                    'Bonfire' => 'Shared Fire Pit',
-                    'Wi-Fi' => 'Available in Common Areas',
-                    'Categories' => 'Camping, Outdoor',
+                'inclusions' => [
+                    'Accommodation' => [
+                        '2-4 Persons Capacity',
+                        'Overlooking Balcony',
+                        'Dinnerwares',
+                        'Use of Stove for Cooking',
+                        'Cooking Utensils',
+                    ],
+                    'Common/Shared Amenities' => [
+                        'Common Kiddie Pool Area',
+                        'Fire Pits',
+                        'Kitchen Area',
+                        'C.R. and Bath',
+                    ],
                 ],
             ],
+             'big-hut' => [
+                'title' => 'BIG HUT',
+                'short_desc' => 'A spacious two-room native hut with an overlooking balcony, ideal for families or groups wanting a rustic escape.',
+                'photos' => [
+                    'assets/images/big-hut/big-hut-cover.jpg',
+                    'assets/images/big-hut/big-hut-1.jpg',
+                    'assets/images/big-hut/big-hut-2.jpg',
+                    'assets/images/big-hut/big-hut-3.jpg',
+                    'assets/images/big-hut/big-hut-4.jpg',
+                    'assets/images/big-hut/big-hut-5.jpg',
+                ],
+                  'inclusions' => [
+                    'ACCOMMODATION INCLUSIONS' => [
+                        '8 Persons Capacity',
+                        '2 Rooms',
+                        'Overlooking Balcony',
+                        'Dinnerwares',
+                        'Use of Stove for Cooking',
+                        'Cooking Utensils',
+                    ],
+                    'COMMON/SHARED AMENITIES' => [
+                        'Common Kiddie Pool Area',
+                        'Fire Pits',
+                        'Kitchen Area',
+                        'C.R. and Bath',
+                    ],
+                  ],
+            ],
 
-            // 3. COOL MOUNTAIN BREEZE
+            // 4. COOL MOUNTAIN BREEZE
             'mountain-breeze' => [
                 'title' => 'COOL MOUNTAIN BREEZE',
                 'short_desc' => 'Enjoy the crisp air and misty mountain weather, especially in the evening and early morning. The cool climate makes it the perfect escape from the busy city heat.',
@@ -55,16 +143,9 @@ class AmenityController extends Controller
                     'assets/images/amenities-6.jpg',
                     'assets/images/amenities-7.jpg',
                 ],
-                'details' => [
-                    'Climate' => 'Cool & Crisp Year-round',
-                    'Best Time' => 'Early Morning & Evening',
-                    'Location' => 'Elevated Mountain Area',
-                    'Experience' => 'Misty Mornings',
-                    'Categories' => 'Nature, Relaxation',
-                ],
             ],
 
-            // 4. NATURE TRAILS
+            // 5. NATURE TRAILS
             'nature-trails' => [
                 'title' => 'NATURE TRAILS',
                 'short_desc' => 'Explore uphill and downhill trails across the resort\'s five-hectare property. Perfect for morning jogs, bird watching, or a quiet walk to clear your mind.',
@@ -73,16 +154,9 @@ class AmenityController extends Controller
                     'assets/images/nature-2.jpg',
                     'assets/images/amenities-1.jpg',
                 ],
-                'details' => [
-                    'Area' => '5 Hectares',
-                    'Difficulty' => 'Beginner to Moderate',
-                    'Best For' => 'Hiking & Photography',
-                    'Guide' => 'Self-Guided (Maps available)',
-                    'Categories' => 'Adventure, Hiking',
-                ],
             ],
 
-            // 5. CREEKSIDE WALKS
+            // 6. CREEKSIDE WALKS
             'creekside-walks' => [
                 'title' => 'CREEKSIDE WALKS',
                 'short_desc' => 'Take a walk beside the creeks that flow around parts of the campsite. The gentle sound of flowing water adds a calming soundtrack to your stay.',
@@ -91,16 +165,9 @@ class AmenityController extends Controller
                     'assets/images/amenities-6.jpg',
                     'assets/images/amenities-8.jpg',
                 ],
-                'details' => [
-                    'Water Source' => 'Natural Mountain Creek',
-                    'Location' => 'Surrounding the Campsite',
-                    'Best For' => 'Relaxing & Meditating',
-                    'Footwear' => 'Water-friendly shoes recommended',
-                    'Categories' => 'Nature, Relaxation',
-                ],
             ],
 
-            // 6. MOUNTAIN & FOREST VIEWS
+            // 7. MOUNTAIN & FOREST VIEWS
             'mountain-forest-views' => [
                 'title' => 'MOUNTAIN & FOREST VIEWS',
                 'short_desc' => 'Slow down and take in the forested slopes and mountain views around Sinuda. Every direction offers a breathtaking panorama of untouched nature.',
@@ -109,16 +176,9 @@ class AmenityController extends Controller
                     'assets/images/secret-forest-hero.jpg',
                     'assets/images/amenities-9.jpg',
                 ],
-                'details' => [
-                    'Scenery' => 'Forested Slopes & Mountains',
-                    'Location' => 'Sinuda, Kitaotao, Bukidnon',
-                    'Best Time' => 'Sunrise & Sunset',
-                    'Vibe' => 'Peaceful & Secluded',
-                    'Categories' => 'Scenic Views, Nature',
-                ],
             ],
 
-            // 7. WATERFALLS
+            // 8. WATERFALLS
             'waterfalls' => [
                 'title' => 'WATERFALLS',
                 'short_desc' => 'Discover two waterfalls on the property, a refreshing stop along your nature walk. The cold mountain water is perfect for a quick dip after a hike.',
@@ -127,16 +187,9 @@ class AmenityController extends Controller
                     'assets/images/amenities-10.jpg',
                     'assets/images/amenities-1.jpg',
                 ],
-                'details' => [
-                    'Total Waterfalls' => '2 On-Property',
-                    'Access' => 'Via Nature Trails',
-                    'Water Flow' => 'Varies by Season',
-                    'Best For' => 'Swimming & Photography',
-                    'Categories' => 'Adventure, Nature',
-                ],
             ],
 
-            // 8. BONFIRE AREA
+            // 9. BONFIRE AREA
             'bonfire-area' => [
                 'title' => 'BONFIRE AREA',
                 'short_desc' => 'Gather around the fire pit and share a relaxed evening with family or friends. The crackling fire and cool mountain air create the perfect night.',
@@ -144,31 +197,6 @@ class AmenityController extends Controller
                     'assets/images/amenities-7.jpg',
                     'assets/images/amenities-8.jpg',
                     'assets/images/amenities-2.jpg',
-                ],
-                'details' => [
-                    'Setup' => 'Shared Fire Pit',
-                    'Best Time' => 'After Sunset',
-                    'Wood/Firestarter' => 'Available on-site',
-                    'Atmosphere' => 'Cozy & Communal',
-                    'Categories' => 'Social, Evening Activity',
-                ],
-            ],
-
-            // 9. NATIVE HUTS
-            'native-huts' => [
-                'title' => 'NATIVE HUTS',
-                'short_desc' => 'Choose a small or big native hut for a simple overnight stay close to nature. A budget-friendly option that still gives you the full Secret Forest experience.',
-                'photos' => [
-                    'assets/images/smallhut-1.jpg',
-                    'assets/images/amenities-9.jpg',
-                    'assets/images/amenities-3.jpg',
-                ],
-                'details' => [
-                    'Sizes' => 'Small & Big Huts',
-                    'Price Range' => 'Budget-Friendly',
-                    'Vibe' => 'Rustic & Close to Nature',
-                    'Facilities' => 'Shared Comfort Rooms',
-                    'Categories' => 'Overnight Stay, Native',
                 ],
             ],
 
@@ -181,13 +209,6 @@ class AmenityController extends Controller
                     'assets/images/amenities-10.jpg',
                     'assets/images/amenities-4.jpg',
                 ],
-                'details' => [
-                    'Setup' => 'Roofed & Open-Air',
-                    'Best For' => 'Group Gatherings',
-                    'Capacity' => 'Flexible for Teams',
-                    'Inclusions' => 'Included with every stay',
-                    'Categories' => 'Facilities, Group Activities',
-                ],
             ],
 
             // 11. COOKING AREA
@@ -199,13 +220,6 @@ class AmenityController extends Controller
                     'assets/images/amenities-1.jpg',
                     'assets/images/amenities-5.jpg',
                 ],
-                'details' => [
-                    'Stove' => 'Provided',
-                    'Utensils' => 'Provided',
-                    'Dining Wares' => 'Provided',
-                    'Dining Area' => 'Adjacent to Cooking Area',
-                    'Categories' => 'Facilities, Self-Catering',
-                ],
             ],
 
             // 12. SHARED RESORT FACILITIES
@@ -216,13 +230,6 @@ class AmenityController extends Controller
                     'assets/images/amenities-10.jpg',
                     'assets/images/amenities-6.jpg',
                     'assets/images/amenities-7.jpg',
-                ],
-                'details' => [
-                    'Swimming Pool' => 'Shared Access',
-                    'Wi-Fi' => 'Free in Common Areas',
-                    'Comfort Rooms' => 'Clean Shared CRs',
-                    'Trekking' => 'Waterfall & River Access',
-                    'Categories' => 'Facilities, Inclusions',
                 ],
             ],
         ];

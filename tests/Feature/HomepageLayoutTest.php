@@ -129,6 +129,28 @@ class HomepageLayoutTest extends TestCase
         }
     }
 
+    public function test_homepage_places_text_free_amenity_cards_after_inclusions_and_removes_contact_strip(): void
+    {
+        $response = $this->get('/');
+        $content = (string) $response->getContent();
+
+        $response->assertOk()
+            ->assertSee('id="amenity-booking"', false)
+            ->assertSee('aria-label="Amenity booking wireframe"', false)
+            ->assertDontSee('id="contact"', false)
+            ->assertDontSee('Contact placeholder');
+
+        $inclusionsPosition = strpos($content, 'id="booking-inclusions"');
+        $bookingPosition = strpos($content, 'id="amenity-booking"');
+        $staysPosition = strpos($content, 'id="stays"');
+        $bookingSection = substr($content, $bookingPosition, $staysPosition - $bookingPosition);
+
+        $this->assertTrue($inclusionsPosition < $bookingPosition && $bookingPosition < $staysPosition);
+        $this->assertSame(12, substr_count($bookingSection, 'class="amenity-booking-card '));
+        $this->assertStringNotContainsString('Plan your stay', $bookingSection);
+        $this->assertStringNotContainsString('A-House', $bookingSection);
+    }
+
     public function test_homepage_footer_shows_copyright_business_name_and_developer(): void
     {
         $response = $this->get('/');

@@ -1,7 +1,7 @@
 <header>
     <nav class="navbar navbar-expand-lg navbar-light site-navbar fixed-top" aria-label="Main navigation">
         <div class="container">
-            <a class="site-brand" href="#home" aria-label="Home">
+            <a class="site-brand" href="{{ url('/#home') }}" aria-label="Home">
                 <img class="site-logo" src="{{ asset('assets/images/secret-forest-logo.png') }}" alt="Secret Forest Campsite Resort">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-controls="siteNavigation" aria-expanded="false" aria-label="Toggle navigation">
