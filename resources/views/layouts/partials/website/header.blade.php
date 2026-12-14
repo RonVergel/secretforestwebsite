@@ -9,10 +9,10 @@
             </button>
             <div class="collapse navbar-collapse" id="siteNavigation">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-3 py-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#booking-inclusions">Booking</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/#home') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/#amenities') }}">Amenities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/#booking-inclusions') }}">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/#about') }}">About Us</a></li>
                     <li class="nav-item dropdown">
                         <button class="nav-link dropdown-toggle" id="infinitGroupDropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false">Infinit Group</button>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="infinitGroupDropdown">
