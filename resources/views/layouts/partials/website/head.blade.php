@@ -144,19 +144,8 @@
         cursor: default;
     }
 
-    .nav-booking-button {
-        color: #fff;
-        background: var(--forest-deep);
-    }
-
     .btn-curved-square {
         border-radius: 0.25rem;
-    }
-
-    .nav-booking-button:hover,
-    .nav-booking-button:focus {
-        color: #fff;
-        background: var(--forest-green);
     }
 
     .hero {
@@ -916,38 +905,6 @@
         line-height: 1.55;
     }
 
-    .booking-contact-panel {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
-        padding: 1.5rem 1.75rem;
-        border: 1px solid var(--forest-deep);
-        background: var(--forest-deep);
-        color: #fff;
-        scroll-margin-top: 6rem;
-    }
-
-    .booking-contact-panel .booking-inclusion-label {
-        color: var(--forest-amber);
-    }
-
-    .booking-contact-panel h3 {
-        margin-bottom: 0.5rem;
-        color: #fff;
-        font-family: var(--forest-display-font);
-        font-size: 1.5rem;
-        font-weight: 600;
-    }
-
-    .booking-contact-panel p {
-        color: rgba(255, 255, 255, 0.78);
-    }
-
-    .booking-contact-panel .btn {
-        flex: 0 0 auto;
-    }
-
     .booking-travel-section {
         scroll-margin-top: 6rem;
     }
@@ -955,6 +912,12 @@
     .booking-guide-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .booking-guide-column {
+        display: flex;
+        flex-direction: column;
         gap: 1rem;
     }
 
@@ -985,6 +948,13 @@
 
     .booking-guide-grid-parking .booking-guide-figure img {
         max-height: 200px;
+    }
+
+    .booking-guide-map img {
+        width: auto;
+        max-width: 100%;
+        max-height: 360px;
+        align-self: center;
     }
 
     .map-placeholder {
@@ -1056,10 +1026,6 @@
         text-decoration: underline;
     }
 
-    .mobile-booking-bar {
-        display: none;
-    }
-
     @media (min-width: 768px) and (max-width: 991.98px) {
         .amenity-booking-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1128,15 +1094,6 @@
             grid-template-columns: 1fr;
         }
 
-        .booking-contact-panel {
-            align-items: stretch;
-            flex-direction: column;
-        }
-
-        .booking-contact-panel .btn {
-            width: 100%;
-        }
-
         .amenity-booking-grid {
             grid-template-columns: 1fr;
         }
@@ -1157,21 +1114,6 @@
             min-height: 250px;
         }
 
-        .mobile-booking-bar {
-            position: fixed;
-            z-index: 1020;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 1rem;
-            padding: 0.75rem 1rem;
-            border-top: 1px solid var(--forest-border);
-            background: rgba(247, 246, 241, 0.97);
-            box-shadow: 0 -4px 18px rgba(28, 56, 43, 0.1);
-        }
     }
 
     @media (prefers-reduced-motion: reduce) {

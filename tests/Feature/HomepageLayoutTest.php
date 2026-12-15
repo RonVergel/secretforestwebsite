@@ -90,12 +90,14 @@ class HomepageLayoutTest extends TestCase
             ->assertSeeText('Infinit Group')
             ->assertSeeText('Amenities')
             ->assertSeeText('Booking')
-            ->assertSeeText('Book Now')
+            ->assertDontSeeText('Book Now')
             ->assertSeeText('Explore Amenities')
-            ->assertSee('href="#about"', false)
-            ->assertSee('href="#amenities"', false)
-            ->assertSee('href="#booking"', false)
-            ->assertSee('href="#booking-inclusions"', false)
+            ->assertSee('href="'.url('/#about').'"', false)
+            ->assertSee('href="'.url('/#amenities').'"', false)
+            ->assertDontSee('/#booking"', false)
+            ->assertDontSee('id="booking"', false)
+            ->assertDontSee('mobile-booking-bar', false)
+            ->assertSee('href="'.url('/#booking-inclusions').'"', false)
             ->assertDontSee('Image Gallery')
             ->assertDontSee('id="gallery"', false)
             ->assertDontSee('id="infinit-group"', false);
@@ -112,10 +114,10 @@ class HomepageLayoutTest extends TestCase
         $navigationEnd = strpos($content, '</ul>', $navigationStart);
         $navigation = substr($content, $navigationStart, $navigationEnd - $navigationStart);
         $navigationItems = [
-            'href="#home"',
-            'href="#amenities"',
-            'href="#booking-inclusions"',
-            'href="#about"',
+            'href="'.url('/#home').'"',
+            'href="'.url('/#amenities').'"',
+            'href="'.url('/#booking-inclusions').'"',
+            'href="'.url('/#about').'"',
             'Infinit Group',
         ];
         $previousPosition = -1;
@@ -127,6 +129,28 @@ class HomepageLayoutTest extends TestCase
             $this->assertTrue($itemPosition > $previousPosition);
             $previousPosition = $itemPosition;
         }
+    }
+
+    public function test_homepage_carousel_starts_with_new_aerial_photo_and_includes_new_accommodation_photos(): void
+    {
+        $response = $this->get('/');
+        $content = (string) $response->getContent();
+
+        $response->assertOk()
+            ->assertSee('assets/images/aerial-3.jpg')
+            ->assertSee('assets/images/open-a-house/open-2.jpg')
+            ->assertSee('assets/images/small-hut/small-hut-3.jpg');
+
+        $carouselStart = strpos($content, '<div id="heroCarousel"');
+        $carouselEnd = strpos($content, '<div class="hero-overlay"', $carouselStart);
+        $carousel = substr($content, $carouselStart, $carouselEnd - $carouselStart);
+
+        $aerialPhotoPosition = strpos($carousel, 'assets/images/aerial-3.jpg');
+        $openAHousePhotoPosition = strpos($carousel, 'assets/images/open-a-house/open-2.jpg');
+        $smallHutPhotoPosition = strpos($carousel, 'assets/images/small-hut/small-hut-3.jpg');
+
+        $this->assertSame(6, substr_count($carousel, 'class="carousel-item'));
+        $this->assertTrue($aerialPhotoPosition < $openAHousePhotoPosition && $openAHousePhotoPosition < $smallHutPhotoPosition);
     }
 
     public function test_homepage_places_text_free_amenity_cards_after_inclusions_and_removes_contact_strip(): void
@@ -220,7 +244,15 @@ class HomepageLayoutTest extends TestCase
             ->assertSee('resort-directions-map-1.jpg')
             ->assertSee('resort-directions-map-2.jpg')
             ->assertSee('resort-road-entrance.jpg')
-            ->assertSee('resort-parking-area.jpg');
+            ->assertSee('resort-parking-area.jpg')
+            ->assertSee('sketch-map.jpg');
+
+        $content = (string) $response->getContent();
+        $routeMapPosition = strpos($content, 'resort-directions-map-2.jpg');
+        $sketchMapPosition = strpos($content, 'sketch-map.jpg');
+        $parkingPhotoPosition = strpos($content, 'resort-parking-area.jpg');
+
+        $this->assertTrue($routeMapPosition < $sketchMapPosition && $sketchMapPosition < $parkingPhotoPosition);
     }
 
     public function test_homepage_places_about_us_before_footer_after_all_amenities(): void

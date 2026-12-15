@@ -21,7 +21,6 @@
                             <li><a class="dropdown-item" href="https://secretforestph.com/pos/login" target="_blank" rel="noopener noreferrer">Infinit POS</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item ms-lg-2"><a class="btn nav-booking-button btn-curved-square px-4" href="#booking">Book Now</a></li>
                 </ul>
             </div>
         </div>

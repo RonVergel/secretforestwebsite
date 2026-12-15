@@ -150,85 +150,80 @@
             </div>
         </div>
 
-        <div class="booking-contact-panel mt-4" id="booking" aria-labelledby="bookingContactTitle">
-            <div>
-                <span class="booking-inclusion-label">Ready for the mountains?</span>
-                <h3 id="bookingContactTitle">Reserve your stay in advance</h3>
-                <p class="mb-0">Call the resort to check availability and arrange your visit.</p>
-            </div>
-            <a class="btn btn-light btn-curved-square px-4" href="tel:+639109005555">Call +63 910 900 5555</a>
+       <div class="booking-travel-section mt-5" id="roads-and-parking">
+    <div class="section-heading">
+        <h2 class="section-title">Roads &amp; Parking</h2>
+        <p class="section-description">Use these route and entrance guides for the final part of your trip to Sitio Bacayan, Brgy. Sinuda.</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-lg-5">
+            <article class="booking-info-card h-100">
+                <span class="booking-inclusion-label">Location</span>
+                <h3>Find Secret Forest</h3>
+                <p>Secret Forest is at Sitio Bacayan, Brgy. Sinuda, Kitaotao, Bukidnon.</p>
+                <h4>From Davao City</h4>
+                <ul class="booking-info-list">
+                    <li>Continue about 15-20 minutes beyond the Davao-Bukidnon quarantine checkpoint.</li>
+                    <li>Turn right onto the bypass road after Sinuda National High School.</li>
+                </ul>
+                <h4>From Bukidnon</h4>
+                <ul class="booking-info-list">
+                    <li>Continue about 20 minutes past Overview in Quezon.</li>
+                    <li>Turn left before Sinuda National High School.</li>
+                </ul>
+                <h4>Coming by public transport</h4>
+                <p>Take a bus or van that passes through Bukidnon. At Lorega Quarantine Checkpoint, ask to get off at Sinuda National High School, then take a motorcycle to Secret Forest Resort, Sitio Bacayan.</p>
+                <p class="booking-road-note"><strong>Navigation note:</strong> The resort advises using Waze for the final approach; Google Maps may show the wrong road.</p>
+                <a class="btn btn-success btn-curved-square px-4" href="https://waze.com/ul?q=Secret%20Forest%20Campsite%20Resort%2C%20Sitio%20Bacayan%2C%20Brgy.%20Sinuda%2C%20Kitaotao%2C%20Bukidnon&amp;ll=7.5530081%2C125.2489481&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Navigate to Secret Forest Campsite Resort in Waze</a>
+                <p class="waze-destination-note mt-3 mb-0"><strong>Waze destination:</strong> Sitio Bacayan, Brgy. Sinuda, Kitaotao, Bukidnon. If the app shows "Dropped pin," confirm the resort entrance coordinates: 7.5530081, 125.2489481.</p>
+            </article>
         </div>
-
-        <div class="booking-travel-section mt-5" id="roads-and-parking">
-            <div class="section-heading">
-                <h2 class="section-title">Roads &amp; Parking</h2>
-                <p class="section-description">Use these route and entrance guides for the final part of your trip to Sitio Bacayan, Brgy. Sinuda.</p>
+        <div class="col-12 col-lg-7 booking-guide-column">
+            <div class="booking-guide-grid">
+                <figure class="booking-guide-figure">
+                    <img src="{{ asset('assets/images/resort-directions-map-1.jpg') }}" alt="Aerial resort map showing the entrance, camping grounds, A-houses, and native huts" loading="lazy">
+                    <figcaption>Resort grounds and accommodation locations</figcaption>
+                </figure>
+                <figure class="booking-guide-figure">
+                    <img src="{{ asset('assets/images/resort-directions-map-2.jpg') }}" alt="Road map showing the turn to Secret Forest from the Davao-Bukidnon route and the rough final road" loading="lazy">
+                    <figcaption>Route from Brgy. Sinuda to the resort entrance</figcaption>
+                </figure>
             </div>
+            <figure class="booking-guide-figure booking-guide-map">
+                <img src="{{ asset('assets/images/sketch-map.jpg') }}" alt="Illustrated sketch map showing routes from Davao and Bukidnon to Secret Forest Campsite Resort" loading="lazy">
+                <figcaption>Illustrated sketch map of the routes to the resort</figcaption>
+            </figure>
+        </div>
+    </div>
 
-            <div class="row g-4 align-items-stretch">
-                <div class="col-12 col-lg-5">
-                    <article class="booking-info-card h-100">
-                        <span class="booking-inclusion-label">Location</span>
-                        <h3>Find Secret Forest</h3>
-                        <p>Secret Forest is at Sitio Bacayan, Brgy. Sinuda, Kitaotao, Bukidnon.</p>
-                        <h4>From Davao City</h4>
-                        <ul class="booking-info-list">
-                            <li>Continue about 15-20 minutes beyond the Davao-Bukidnon quarantine checkpoint.</li>
-                            <li>Turn right onto the bypass road after Sinuda National High School.</li>
-                        </ul>
-                        <h4>From Bukidnon</h4>
-                        <ul class="booking-info-list">
-                            <li>Continue about 20 minutes past Overview in Quezon.</li>
-                            <li>Turn left before Sinuda National High School.</li>
-                        </ul>
-                        <h4>Coming by public transport</h4>
-                        <p>Take a bus or van that passes through Bukidnon. At Lorega Quarantine Checkpoint, ask to get off at Sinuda National High School, then take a motorcycle to Secret Forest Resort, Sitio Bacayan.</p>
-                        <p class="booking-road-note"><strong>Navigation note:</strong> The resort advises using Waze for the final approach; Google Maps may show the wrong road.</p>
-                        <a class="btn btn-success btn-curved-square px-4" href="https://waze.com/ul?q=Secret%20Forest%20Campsite%20Resort%2C%20Sitio%20Bacayan%2C%20Brgy.%20Sinuda%2C%20Kitaotao%2C%20Bukidnon&amp;ll=7.5530081%2C125.2489481&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Navigate to Secret Forest Campsite Resort in Waze</a>
-                        <p class="waze-destination-note mt-3 mb-0"><strong>Waze destination:</strong> Sitio Bacayan, Brgy. Sinuda, Kitaotao, Bukidnon. If the app shows "Dropped pin," confirm the resort entrance coordinates: 7.5530081, 125.2489481.</p>
-                    </article>
-                </div>
-                <div class="col-12 col-lg-7">
-                    <div class="booking-guide-grid">
-                        <figure class="booking-guide-figure">
-                            <img src="{{ asset('assets/images/resort-directions-map-1.jpg') }}" alt="Aerial resort map showing the entrance, camping grounds, A-houses, and native huts" loading="lazy">
-                            <figcaption>Resort grounds and accommodation locations</figcaption>
-                        </figure>
-                        <figure class="booking-guide-figure">
-                            <img src="{{ asset('assets/images/resort-directions-map-2.jpg') }}" alt="Road map showing the turn to Secret Forest from the Davao-Bukidnon route and the rough final road" loading="lazy">
-                            <figcaption>Route from Brgy. Sinuda to the resort entrance</figcaption>
-                        </figure>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4 mt-2 align-items-stretch">
-                <div class="col-12 col-lg-4">
-                    <article class="booking-info-card h-100">
-                        <span class="booking-inclusion-label">Arrival information</span>
-                        <h3>Road Conditions &amp; Parking</h3>
-                        <ul class="booking-info-list mb-0">
-                            <li>Most roads are cemented; the final stretch includes about 200 meters of rough road.</li>
-                            <li>Parking is available inside the resort.</li>
-                            <li>During rainy weather, the entrance road may be muddy. Guests can park safely by the entrance signage and walk 2-3 minutes to the campsite.</li>
-                            <li>Motorcycles and 4x4 vehicles can continue toward the campsite. Custom-lowered vehicles are not recommended.</li>
-                        </ul>
-                    </article>
-                </div>
-                <div class="col-12 col-lg-8">
-                    <div class="booking-guide-grid booking-guide-grid-parking">
-                        <figure class="booking-guide-figure">
-                            <img src="{{ asset('assets/images/resort-road-entrance.jpg') }}" alt="Aerial view of the resort entrance with the rough-road route and safe parking area marked" loading="lazy">
-                            <figcaption>Entrance route and safe parking option in wet weather</figcaption>
-                        </figure>
-                        <figure class="booking-guide-figure">
-                            <img src="{{ asset('assets/images/resort-parking-area.jpg') }}" alt="Secret Forest entrance signage beside the roadside parking area" loading="lazy">
-                            <figcaption>Resort signage and roadside parking area</figcaption>
-                        </figure>
-                    </div>
-                </div>
+    <div class="row g-4 mt-2 align-items-stretch">
+        <div class="col-12 col-lg-4">
+            <article class="booking-info-card h-100">
+                <span class="booking-inclusion-label">Arrival information</span>
+                <h3>Road Conditions &amp; Parking</h3>
+                <ul class="booking-info-list mb-0">
+                    <li>Most roads are cemented; the final stretch includes about 200 meters of rough road.</li>
+                    <li>Parking is available inside the resort.</li>
+                    <li>During rainy weather, the entrance road may be muddy. Guests can park safely by the entrance signage and walk 2-3 minutes to the campsite.</li>
+                    <li>Motorcycles and 4x4 vehicles can continue toward the campsite. Custom-lowered vehicles are not recommended.</li>
+                </ul>
+            </article>
+        </div>
+        <div class="col-12 col-lg-8">
+            <div class="booking-guide-grid booking-guide-grid-parking">
+                <figure class="booking-guide-figure">
+                    <img src="{{ asset('assets/images/resort-road-entrance.jpg') }}" alt="Aerial view of the resort entrance with the rough-road route and safe parking area marked" loading="lazy">
+                    <figcaption>Entrance route and safe parking option in wet weather</figcaption>
+                </figure>
+                <figure class="booking-guide-figure">
+                    <img src="{{ asset('assets/images/resort-parking-area.jpg') }}" alt="Secret Forest entrance signage beside the roadside parking area" loading="lazy">
+                    <figcaption>Resort signage and roadside parking area</figcaption>
+                </figure>
             </div>
         </div>
+    </div>
+</div>
 
         <div class="row g-3 mt-5">
             <div class="col-12 col-lg-5">

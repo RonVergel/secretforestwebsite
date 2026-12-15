@@ -8,7 +8,3 @@
         <p class="footer-credit">This site is developed and maintained by <a href="https://www.infinitwebsolutions.com/" target="_blank" rel="noopener noreferrer">Infinit Solutions</a>.</p>
     </div>
 </footer>
-
-<div class="mobile-booking-bar">
-    <a class="btn nav-booking-button btn-curved-square px-4" href="#booking">Book Now</a>
-</div>
