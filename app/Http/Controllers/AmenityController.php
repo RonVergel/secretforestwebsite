@@ -7,7 +7,7 @@ class AmenityController extends Controller
     public function show(string $slug)
     {
         $amenities = [
-            
+
             // 1. MINI A-HOUSE
             'mini-a-frame-house' => [
                 'title' => 'MINI A-FRAME HOUSE', // Updated to match screenshot
@@ -124,6 +124,52 @@ class AmenityController extends Controller
                         'Dinnerwares',
                         'Use of Stove for Cooking',
                         'Cooking Utensils',
+                      ],
+                    'COMMON/SHARED AMENITIES' => [
+                        'Common Kiddie Pool Area',
+                        'Fire Pits',
+                        'Kitchen Area',
+                        'C.R. and Bath',
+                    ],
+                ],
+            ],
+            // 10. ACTIVITY AREA
+            'activity-area' => [
+                'title' => 'ACTIVITY AREA',
+                'short_desc' => 'Make use of the roofed activity area for group gatherings and outdoor activities. A flexible space for team-building, games, or just hanging out.',
+                'photos' => [
+                    'assets/images/shared-activity/shared-1.jpg',
+                    'assets/images/shared-activity/shared-2.jpg',
+                    'assets/images/shared-activity/shared-3.jpg',
+                    'assets/images/shared-activity/shared-4.jpg',
+                    'assets/images/shared-activity/shared-5.jpg',
+                ],
+                // Wrap the list inside 'inclusions'
+                'inclusions' => [
+                    'COMMON/SHARED AMENITIES' => [
+                        'Common Kiddie Pool Area',
+                        'Fire Pits',
+                        'Kitchen Area',
+                        'C.R. and Bath',
+                    ],
+                ],
+            ],
+            'camping-area' => [
+                'title' => 'CAMPING AREA',
+                'short_desc' => 'Pitch your own tent and sleep under the stars in our designated camping grounds. Enjoy the crisp mountain air, shared bonfire pits, and a true back-to-nature experience.',
+                'photos' => [
+                    'assets/images/camping-area/camping-1.jpg',
+                    'assets/images/camping-area/camping-2.jpg',
+                    'assets/images/camping-area/camping-3.jpg',
+                    'assets/images/camping-area/camping-4.jpg',
+                    'assets/images/camping-area/camping-5.jpg',
+                ],
+
+                'inclusions' => [
+                    'ACCOMMODATION INCLUSIONS' => [
+                        'Bring Your Own Tent',
+                        'Designated Camping Pitch',
+                        'Access to Common Bonfire Area',
                     ],
                     'COMMON/SHARED AMENITIES' => [
                         'Common Kiddie Pool Area',
@@ -131,7 +177,7 @@ class AmenityController extends Controller
                         'Kitchen Area',
                         'C.R. and Bath',
                     ],
-                  ],
+                ],
             ],
 
             // 4. COOL MOUNTAIN BREEZE
@@ -201,15 +247,6 @@ class AmenityController extends Controller
             ],
 
             // 10. ACTIVITY AREA
-            'activity-area' => [
-                'title' => 'ACTIVITY AREA',
-                'short_desc' => 'Make use of the roofed activity area for group gatherings and outdoor activities. A flexible space for team-building, games, or just hanging out.',
-                'photos' => [
-                    'assets/images/amenities-8.jpg',
-                    'assets/images/amenities-10.jpg',
-                    'assets/images/amenities-4.jpg',
-                ],
-            ],
 
             // 11. COOKING AREA
             'cooking-area' => [

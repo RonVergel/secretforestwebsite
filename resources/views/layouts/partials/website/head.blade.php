@@ -958,17 +958,17 @@
     }
 
     .map-placeholder {
-        height: 100%;
-        min-height: 350px;
+        height: 350px;
         border: 1px solid var(--forest-border);
         background: #e9eee7;
     }
 
     .map-frame {
         display: block;
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
-        min-height: 350px;
         border: 0;
     }
 
@@ -1103,11 +1103,11 @@
         }
 
         .map-placeholder {
-            min-height: 250px;
+            height: 250px;
         }
 
         .map-frame {
-            min-height: 250px;
+            min-height: 0;
         }
 
         .about-logo-panel {

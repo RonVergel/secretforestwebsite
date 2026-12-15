@@ -14,10 +14,10 @@
                 <path d="m2 11 10-7 10 7M4 10h16M6 10v11m12-11v11M3 21h18M9 21v-6h6v6"></path>
                 <path d="m5 7-2 3m6-5-2 5m6-6v6m4-5 2 5m2-3 2 3"></path>
             </symbol>
-            <symbol id="amenity-icon-breeze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 14a4 4 0 0 1 .8-7.9A6 6 0 0 1 17 8h1a3 3 0 0 1 0 6H5Z"></path>
-                <path d="M4 18h9m-11 3h7"></path>
-            </symbol>
+           <symbol id="amenity-icon-tent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 20 9-16 9 16H3Z"></path>
+            <path d="M12 4v16m-3 0 3-6 3 6"></path>
+        </symbol>
             <symbol id="amenity-icon-trail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 22V4m0 1h12l-2 3 2 3H6"></path>
                 <path d="M6 15h9l-2 2 2 2H6"></path>
@@ -62,11 +62,10 @@
                 ['Datu Sisiman Open A-House', 'Stay overnight in an Open A-frame house with a private mini pool, suited for 12 guests.', 'house', 'open-a-frame-house'],
                 ['Small Hut', 'Choose a small native hut for a simple overnight stay close to nature, suited up to 4 guests.', 'hut', 'small-hut'],
                 ['Big Hut', 'Choose a big native hut for a simple overnight stay close to nature, suited up 4 to 8 guests.', 'hut', 'big-hut'],
-                ['Camping Area  ', 'Discover two waterfalls on the property, a refreshing stop along your nature walk.', 'waterfall', 'waterfalls'],
+                ['Activity Area', 'Make use of the roofed activity area for group gatherings and outdoor activities.', 'activity', 'activity-area'],
+                ['Camping Area', 'Pitch your own tent and sleep under the stars in our designated camping grounds. Enjoy the crisp mountain air and a true back-to-nature experience.', 'tent', 'camping-area'],
                 ['Waterfalls', 'Discover two waterfalls on the property, a refreshing stop along your nature walk.', 'waterfall', 'waterfalls'],
                 ['Bonfire Area', 'Gather around the fire pit and share a relaxed evening with family or friends.', 'bonfire', 'bonfire-area'],
-                ['Activity Area', 'Make use of the roofed activity area for group gatherings and outdoor activities.', 'activity', 'activity-area'],
-                ['Cooking Area', 'Prepare your meals in the shared cooking area, with cooking utensils available for guests.', 'cooking', 'cooking-area'],
                 ['Shared Resort Facilities', 'Enjoy shared pools, dining areas, Wi-Fi, and other facilities during your visit.', 'facilities', 'shared-facilities'],
             ] as [$title, $description, $icon, $slug])
                 <div class="col-12 col-md-6 col-lg-4">

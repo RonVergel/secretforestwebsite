@@ -61,29 +61,32 @@
                     @if(isset($amenity['inclusions']))
                         <div style="border-top: 2px solid #eaeaea; padding-top: 2rem;">
                             
-                            <!-- THE GRID WRAPPER: Forces Left and Right side-by-side -->
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
                                 
                                 @foreach($amenity['inclusions'] as $sectionTitle => $items)
-                                    <div>
-                                        <!-- Section Header -->
-                                        <h3 style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem; color: #1c382b; text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 0.05em;">
-                                            {{ $sectionTitle }}
-                                        </h3>
-                                        
-                                        <!-- Checklist -->
-                                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
-                                            @foreach($items as $item)
-                                                <li style="font-size: 0.95rem; color: #555; display: flex; align-items: flex-start; gap: 0.6rem;">
-                                                    <!-- Green Check Icon -->
-                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c382b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;">
-                                                        <path d="M20 6L9 17l-5-5"></path>
-                                                    </svg>
-                                                    {{ $item }}
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    
+                                    <!-- CHECK IF ARRAY IS NOT EMPTY -->
+                                    @if(!empty($items))
+                                        <div>
+                                            <!-- Section Header -->
+                                            <h3 style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem; color: #1c382b; text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 0.05em;">
+                                                {{ $sectionTitle }}
+                                            </h3>
+                                            
+                                            <!-- Checklist -->
+                                            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                                                @foreach($items as $item)
+                                                    <li style="font-size: 0.95rem; color: #555; display: flex; align-items: flex-start; gap: 0.6rem;">
+                                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c382b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;">
+                                                            <path d="M20 6L9 17l-5-5"></path>
+                                                        </svg>
+                                                        {{ $item }}
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @endif
+
                                 @endforeach
                                 
                             </div>
@@ -117,7 +120,6 @@
                 nextEl.style.zIndex = '1';
             }
 
-            // Update the photo counter
             const counterEl = document.getElementById('current-slide-num');
             if(counterEl) {
                 counterEl.textContent = currentAmenitySlide + 1;
